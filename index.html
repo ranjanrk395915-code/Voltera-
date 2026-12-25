@@ -1,2015 +1,916 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VOLTERA — Shop Everything, Book Any Service</title>
-<meta name="description" content="VOLTERA — India's hybrid marketplace for electronics, fashion, home essentials and trusted home services." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLTERA | Smart Living. Reliable Solutions.</title>
+<meta name="description" content="VOLTERA - Home Appliances, Electrical Products and Professional Electrical Services.">
+
 <style>
-/* ============ BASE ============ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --blue:#2563eb;
-  --blue-dark:#1d4ed8;
-  --blue-light:#eff6ff;
-  --purple:#7c3aed;
-  --purple-dark:#6d28d9;
-  --purple-light:#f5f3ff;
-  --grad:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
-  --grad-soft:linear-gradient(135deg,#eff6ff 0%,#f5f3ff 100%);
-  --text:#0f172a;
-  --muted:#64748b;
-  --line:#e6e9f2;
-  --bg:#f6f7fb;
+  --navy:#071b35;
+  --blue:#102d50;
+  --yellow:#f5d328;
   --white:#ffffff;
-  --green:#10b981;
-  --amber:#f59e0b;
-  --red:#ef4444;
-  --radius:14px;
-  --radius-sm:10px;
-  --shadow-sm:0 2px 8px rgba(15,23,42,.06);
-  --shadow:0 8px 28px rgba(37,99,235,.10);
-  --shadow-lg:0 18px 48px rgba(37,99,235,.18);
+  --bg:#f4f7fb;
+  --text:#18283c;
+  --muted:#718096;
+  --border:#e5eaf1;
 }
-html{scroll-behavior:smooth}
-body{
-  font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-}
-img{max-width:100%;display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 a{text-decoration:none;color:inherit}
-button,input,select,textarea{font-family:inherit;font-size:inherit}
-button{cursor:pointer;border:none;background:none;color:inherit}
-ul{list-style:none}
-.container{width:min(1280px,100% - 32px);margin-inline:auto}
-
-/* ============ TOP BAR ============ */
+button{cursor:pointer;font-family:inherit}
+header{
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 15px #0002;
+}
 .topbar{
-  background:var(--grad);color:#fff;font-size:12.5px;font-weight:500;
+  max-width:1200px;
+  margin:auto;
+  padding:17px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
 }
-.topbar .container{display:flex;align-items:center;justify-content:space-between;height:38px;gap:16px}
-.topbar-left{display:flex;align-items:center;gap:18px;opacity:.95}
-.topbar-right{display:flex;align-items:center;gap:18px;opacity:.95}
-.topbar span{white-space:nowrap}
-.topbar .hide-sm{display:inline}
-
-/* ============ HEADER ============ */
-.header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:900;box-shadow:var(--shadow-sm)}
-.header-inner{display:flex;align-items:center;gap:22px;height:76px}
-
-.logo{display:flex;align-items:center;gap:9px;flex-shrink:0}
-.logo-mark{
-  width:38px;height:38px;border-radius:11px;background:var(--grad);
-  display:grid;place-items:center;color:#fff;font-size:19px;
-  box-shadow:0 6px 16px rgba(37,99,235,.32);
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--yellow)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:14px;color:#e5edf7}
+nav a:hover{color:var(--yellow)}
+.cart-btn{
+  background:var(--yellow);
+  color:var(--navy);
+  padding:11px 17px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
 }
-.logo-text{font-size:22px;font-weight:800;letter-spacing:.4px;color:var(--blue-dark)}
-.logo-text em{font-style:normal;color:var(--purple)}
-
-/* search */
-.search{
-  flex:1;display:flex;align-items:center;gap:10px;
-  background:var(--bg);border:1.5px solid transparent;border-radius:12px;
-  padding:0 8px 0 16px;height:46px;transition:.2s;max-width:640px;
+.hero{
+  background:linear-gradient(115deg,#071b35,#173d65);
+  color:white;
+  padding:75px 20px;
 }
-.search:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.10)}
-.search svg{flex-shrink:0;opacity:.5}
-.search input{flex:1;border:none;background:none;outline:none;font-size:14.5px;color:var(--text)}
-.search input::placeholder{color:#94a3b8}
-.search-btn{
-  background:var(--grad);color:#fff;padding:9px 20px;border-radius:9px;
-  font-weight:600;font-size:13.5px;transition:.2s;white-space:nowrap;
+.hero-inner{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:35px;
 }
-.search-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-
-/* header actions */
-.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.hact{
-  display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:10px;
-  font-size:13.5px;font-weight:600;color:#334155;transition:.18s;position:relative;
+.hero h1{font-size:48px;line-height:1.15;margin-bottom:20px}
+.hero h1 span{color:var(--yellow)}
+.hero p{font-size:17px;color:#d5e0ef;line-height:1.7;max-width:540px}
+.primary-btn{
+  display:inline-block;
+  background:var(--yellow);
+  color:var(--navy);
+  border:0;
+  padding:14px 23px;
+  border-radius:6px;
+  font-weight:bold;
+  margin-top:25px;
 }
-.hact:hover{background:var(--blue-light);color:var(--blue-dark)}
-.hact svg{width:20px;height:20px;flex-shrink:0}
-.hact .label{display:inline}
-.hact-login{background:var(--grad);color:#fff;padding:10px 18px}
-.hact-login:hover{background:var(--grad);color:#fff;filter:brightness(1.08)}
-.badge{
-  position:absolute;top:2px;right:4px;min-width:18px;height:18px;padding:0 5px;
-  background:var(--purple);color:#fff;border-radius:9px;font-size:10.5px;font-weight:700;
-  display:grid;place-items:center;border:2px solid #fff;
+.hero-box{
+  width:310px;
+  height:250px;
+  border:1px solid #ffffff35;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+  background:#ffffff10;
 }
-.hact-login .badge{display:none}
-
-/* ============ NAVBAR ============ */
-.navbar{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:880}
-.nav-inner{display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
-.nav-inner::-webkit-scrollbar{display:none}
-.nav-link{
-  padding:8px 15px;border-radius:9px;font-size:14px;font-weight:500;color:#475569;
-  white-space:nowrap;transition:.18s;display:flex;align-items:center;gap:7px;
+.section{
+  max-width:1200px;
+  margin:55px auto;
+  padding:0 20px;
 }
-.nav-link:hover{background:var(--blue-light);color:var(--blue-dark)}
-.nav-link.active{background:var(--grad);color:#fff;font-weight:600}
-
-/* All categories dropdown */
-.cat-wrap{position:relative}
-.cat-btn{
-  background:var(--grad);color:#fff;padding:9px 18px;border-radius:10px;
-  font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:8px;
-  box-shadow:0 6px 16px rgba(37,99,235,.25);transition:.2s;
+.section-heading{text-align:center;margin-bottom:30px}
+.section-heading h2{font-size:30px;color:var(--navy);margin-bottom:10px}
+.section-heading p{color:var(--muted)}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
 }
-.cat-btn:hover{filter:brightness(1.08)}
-.cat-btn .chev{transition:.25s}
-.cat-wrap.open .cat-btn .chev{transform:rotate(180deg)}
-.mega{
-  position:absolute;top:calc(100% + 12px);left:0;width:660px;background:#fff;
-  border-radius:16px;box-shadow:var(--shadow-lg);border:1px solid var(--line);
-  padding:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;
-  opacity:0;visibility:hidden;transform:translateY(-8px);transition:.22s;z-index:50;
+.category{
+  background:white;
+  padding:25px 15px;
+  text-align:center;
+  border-radius:12px;
+  box-shadow:0 4px 15px #142b4810;
+  cursor:pointer;
+  border:1px solid var(--border);
 }
-.cat-wrap.open .mega{opacity:1;visibility:visible;transform:translateY(0)}
-.mega-item{
-  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;
-  transition:.16s;font-size:13.5px;font-weight:500;color:#334155;
+.category:hover{border-color:var(--yellow);transform:translateY(-3px)}
+.category div{font-size:35px;margin-bottom:12px}
+.category b{color:var(--navy)}
+.toolbar{
+  display:flex;
+  gap:12px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
 }
-.mega-item:hover{background:var(--blue-light);color:var(--blue-dark)}
-.mega-icon{
-  width:36px;height:36px;border-radius:10px;background:var(--grad-soft);
-  display:grid;place-items:center;font-size:17px;flex-shrink:0;
+.toolbar input,.toolbar select{
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:white;
+  flex:1;
+  min-width:180px;
+  outline:none;
 }
-
-/* ============ HERO ============ */
-.hero{padding:26px 0 10px}
-.hero-grid{display:grid;grid-template-columns:1fr 300px;gap:20px}
-.hero-banner{
-  position:relative;border-radius:20px;overflow:hidden;
-  background:var(--grad);color:#fff;padding:52px 56px;min-height:340px;
-  display:flex;flex-direction:column;justify-content:center;
-  box-shadow:var(--shadow-lg);
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
 }
-.hero-banner::before{
-  content:'';position:absolute;width:460px;height:460px;border-radius:50%;
-  background:rgba(255,255,255,.10);top:-160px;right:-120px;
+.product{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  transition:.2s;
 }
-.hero-banner::after{
-  content:'';position:absolute;width:280px;height:280px;border-radius:50%;
-  background:rgba(255,255,255,.07);bottom:-140px;right:120px;
+.product:hover{transform:translateY(-4px);box-shadow:0 8px 25px #0001}
+.product-img{
+  height:190px;
+  background:#f0f3f8;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
 }
-.hero-content{position:relative;z-index:2;max-width:600px}
-.hero-pill{
-  display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);
-  backdrop-filter:blur(8px);padding:6px 15px;border-radius:100px;font-size:12.5px;
-  font-weight:600;letter-spacing:.3px;margin-bottom:18px;
+.product-img img{width:100%;height:100%;object-fit:contain}
+.offer-tag{
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:#e63946;
+  color:white;
+  padding:5px 9px;
+  border-radius:4px;
+  font-size:11px;
+  font-weight:bold;
 }
-.hero-banner h1{font-size:clamp(28px,3.4vw,44px);line-height:1.16;font-weight:800;margin-bottom:14px}
-.hero-banner h1 span{color:#fde68a}
-.hero-banner p{font-size:15.5px;opacity:.94;margin-bottom:26px;max-width:470px;line-height:1.6}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 26px;border-radius:11px;font-weight:600;font-size:14.5px;
-  transition:.2s;white-space:nowrap;
+.product-info{padding:15px}
+.product-info h3{font-size:16px;color:var(--navy);margin-bottom:8px}
+.product-info p{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.price{font-size:20px;font-weight:bold;color:var(--navy)}
+.old-price{font-size:13px;color:#999;text-decoration:line-through;margin-left:7px}
+.stock{font-size:12px;color:#15945b;margin:9px 0}
+.add-btn{
+  width:100%;
+  background:var(--navy);
+  color:white;
+  padding:12px;
+  border:0;
+  border-radius:6px;
+  font-weight:bold;
 }
-.btn-white{background:#fff;color:var(--blue-dark);box-shadow:0 6px 18px rgba(0,0,0,.14)}
-.btn-white:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
-.btn-outline{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
-.btn-outline:hover{background:rgba(255,255,255,.24)}
-.btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.28)}
-.btn-primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.btn-ghost{background:var(--blue-light);color:var(--blue-dark)}
-.btn-ghost:hover{background:#dbeafe}
-.btn-block{width:100%}
-.btn-sm{padding:9px 16px;font-size:13px;border-radius:9px}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
-
-.hero-side{display:flex;flex-direction:column;gap:20px}
-.side-card{
-  border-radius:18px;padding:22px;flex:1;display:flex;flex-direction:column;justify-content:center;
-  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+.add-btn:hover{background:#173d65}
+.empty{
+  text-align:center;
+  padding:35px;
+  background:white;
+  border-radius:10px;
+  color:var(--muted);
+  grid-column:1/-1;
 }
-.side-card.one{background:var(--purple-light);border:1px solid #e9d5ff}
-.side-card.two{background:var(--blue-light);border:1px solid #dbeafe}
-.side-card h3{font-size:16.5px;font-weight:700;margin-bottom:6px}
-.side-card.one h3{color:var(--purple-dark)}
-.side-card.two h3{color:var(--blue-dark)}
-.side-card p{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5}
-.side-card .btn-sm{align-self:flex-start}
-.side-emoji{position:absolute;right:-8px;bottom:-10px;font-size:64px;opacity:.16}
-
-/* ============ TRUST STRIP ============ */
-.trust{padding:24px 0 6px}
-.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.services{
+  background:var(--navy);
+  color:white;
+  padding:55px 20px;
+}
+.services-inner{max-width:1200px;margin:auto}
+.services .section-heading h2{color:white}
+.services .section-heading p{color:#cbd6e4}
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.service-card{
+  padding:25px;
+  background:#ffffff10;
+  border:1px solid #ffffff25;
+  border-radius:12px;
+}
+.service-card div{font-size:35px;margin-bottom:15px}
+.service-card h3{margin-bottom:10px}
+.service-card p{color:#cbd6e4;font-size:14px;line-height:1.6}
+.service-card button{
+  margin-top:17px;
+  padding:10px 16px;
+  border:0;
+  border-radius:5px;
+  background:var(--yellow);
+  color:var(--navy);
+  font-weight:bold;
+}
+.trust-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  text-align:center;
+}
 .trust-card{
-  background:#fff;border-radius:var(--radius);padding:18px 20px;display:flex;align-items:center;gap:14px;
-  border:1px solid var(--line);transition:.22s;
+  background:white;
+  padding:23px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
 }
-.trust-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c7d2fe}
-.trust-icon{
-  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
-  font-size:21px;flex-shrink:0;background:var(--grad-soft);
+.trust-card div{font-size:30px;margin-bottom:10px}
+.trust-card b{color:var(--navy)}
+footer{
+  background:#041326;
+  color:white;
+  padding:35px 20px;
+  text-align:center;
 }
-.trust-card h4{font-size:14px;font-weight:700;margin-bottom:2px}
-.trust-card p{font-size:12px;color:var(--muted)}
-
-/* ============ SECTIONS ============ */
-.section{padding:38px 0}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
-.section-head h2{font-size:22px;font-weight:700;letter-spacing:-.3px}
-.section-head .sub{font-size:13px;color:var(--muted);margin-top:2px}
-.link{color:var(--blue);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:5px;transition:.18s}
-.link:hover{gap:9px;color:var(--purple)}
-
-/* ============ WELCOME ============ */
-.welcome{background:#fff;border-radius:20px;padding:38px 40px;border:1px solid var(--line);position:relative;overflow:hidden}
-.welcome::before{
-  content:'';position:absolute;top:-100px;right:-60px;width:340px;height:340px;border-radius:50%;
-  background:var(--grad-soft);
-}
-.welcome-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:center}
-.welcome h2{font-size:26px;font-weight:800;margin-bottom:14px;letter-spacing:-.5px}
-.welcome h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.welcome p{font-size:14.5px;color:var(--muted);line-height:1.75;margin-bottom:14px}
-.welcome-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.stat{
-  background:var(--grad-soft);border:1px solid #e2e8ff;border-radius:14px;padding:18px;
-  text-align:center;transition:.22s;
-}
-.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.stat b{display:block;font-size:23px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{font-size:12.5px;color:var(--muted);font-weight:500}
-
-/* ============ OFFERS ============ */
-.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.offer-card{
-  border-radius:18px;padding:28px;color:#fff;position:relative;overflow:hidden;
-  min-height:170px;display:flex;flex-direction:column;justify-content:center;transition:.25s;
-}
-.offer-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.offer-card::after{content:'';position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12);right:-50px;top:-50px}
-.offer-card:nth-child(1){background:linear-gradient(135deg,#2563eb,#4f46e5)}
-.offer-card:nth-child(2){background:linear-gradient(135deg,#7c3aed,#a855f7)}
-.offer-card:nth-child(3){background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
-.offer-card .oc-tag{font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.88;margin-bottom:9px}
-.offer-card h3{font-size:22px;font-weight:800;margin-bottom:7px;position:relative;z-index:2}
-.offer-card p{font-size:13px;opacity:.92;position:relative;z-index:2}
-.offer-card .oc-btn{
-  margin-top:16px;align-self:flex-start;background:#fff;color:#1d4ed8;padding:8px 18px;
-  border-radius:9px;font-size:12.5px;font-weight:700;position:relative;z-index:2;transition:.2s;
-}
-.offer-card .oc-btn:hover{transform:scale(1.05)}
-
-/* ============ PRODUCT CARDS ============ */
-.deals-row{
-  display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;
-}
-.deals-row::-webkit-scrollbar{height:7px}
-.deals-row::-webkit-scrollbar-track{background:#e9ecf5;border-radius:10px}
-.deals-row::-webkit-scrollbar-thumb{background:var(--grad);border-radius:10px}
-.deals-row .pcard{min-width:242px;max-width:242px;scroll-snap-align:start}
-
-.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px}
-
-.pcard{
-  background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
-  display:flex;flex-direction:column;transition:.24s;
-}
-.pcard:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7d2fe}
-.pcard-media{
-  position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;
-}
-.pcard-emoji{font-size:60px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.16));transition:.3s}
-.pcard:hover .pcard-emoji{transform:scale(1.1) rotate(-4deg)}
-.pcard-tag{
-  position:absolute;top:10px;left:10px;background:#fff;color:var(--blue-dark);
-  font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:7px;letter-spacing:.3px;
-  box-shadow:0 3px 10px rgba(0,0,0,.12);
-}
-.pcard-tag.hot{background:#fef2f2;color:#dc2626}
-.wish-btn{
-  position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
-  background:#fff;display:grid;place-items:center;font-size:15px;color:#94a3b8;
-  box-shadow:0 3px 10px rgba(0,0,0,.12);transition:.2s;
-}
-.wish-btn:hover{transform:scale(1.12);color:var(--red)}
-.wish-btn.active{color:var(--red);background:#fef2f2}
-.pcard-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
-.pcard-cat{font-size:11px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.5px}
-.pcard-name{font-size:13.5px;font-weight:600;line-height:1.4;color:var(--text);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
-.pcard-rating{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
-.star{color:var(--amber);font-size:12.5px}
-.pcard-rating b{color:var(--text);font-weight:600}
-.pcard-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
-.pcard-price b{font-size:17px;font-weight:800;color:var(--text)}
-.pcard-price s{font-size:12.5px;color:#94a3b8}
-.pcard-price em{font-size:12px;font-weight:700;color:var(--green);font-style:normal}
-
-/* ============ CATEGORY GRID ============ */
-.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.cat-card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 14px;
-  text-align:center;transition:.22s;cursor:pointer;
-}
-.cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7d2fe}
-.cat-card .ci{
-  width:60px;height:60px;margin:0 auto 12px;border-radius:17px;background:var(--grad-soft);
-  display:grid;place-items:center;font-size:27px;transition:.25s;
-}
-.cat-card:hover .ci{background:var(--grad);transform:scale(1.06)}
-.cat-card h4{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:4px}
-.cat-card span{font-size:11.5px;color:var(--muted)}
-
-/* ============ SERVICES ============ */
-.services-sec{background:linear-gradient(180deg,#f5f3ff 0%,#f6f7fb 100%);padding:46px 0}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.svc-card{
-  background:#fff;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;
-  transition:.24s;display:flex;flex-direction:column;
-}
-.svc-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7d2fe}
-.svc-top{
-  padding:22px;background:var(--grad-soft);display:flex;align-items:center;gap:14px;
-  border-bottom:1px solid var(--line);
-}
-.svc-ico{
-  width:52px;height:52px;border-radius:15px;background:#fff;display:grid;place-items:center;
-  font-size:24px;box-shadow:0 4px 12px rgba(37,99,235,.10);flex-shrink:0;
-}
-.svc-top h3{font-size:15.5px;font-weight:700;margin-bottom:2px}
-.svc-top p{font-size:12px;color:var(--muted)}
-.svc-list{padding:16px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
-.svc-list li{font-size:13px;color:#475569;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.svc-list li .pr{color:var(--blue-dark);font-weight:600;font-size:12.5px;white-space:nowrap}
-.svc-foot{padding:0 22px 20px}
-.svc-foot .btn{width:100%}
-
-/* ============ FILTER BAR ============ */
-.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.chip{
-  padding:8px 16px;border-radius:100px;background:#fff;border:1px solid var(--line);
-  font-size:13px;font-weight:500;color:#475569;transition:.18s;white-space:nowrap;
-}
-.chip:hover{border-color:var(--blue);color:var(--blue-dark)}
-.chip.active{background:var(--grad);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 4px 12px rgba(37,99,235,.25)}
-.sort-select{
-  margin-left:auto;padding:9px 16px;border-radius:10px;border:1px solid var(--line);
-  background:#fff;font-size:13px;font-weight:500;color:#475569;outline:none;cursor:pointer;
-}
-.sort-select:focus{border-color:var(--blue)}
-
-/* ============ BEST OFFERS BANNERS ============ */
-.best-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.best-card{
-  border-radius:18px;padding:32px;color:#fff;position:relative;overflow:hidden;min-height:160px;
-  display:flex;flex-direction:column;justify-content:center;transition:.24s;
-}
-.best-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.best-card.a{background:linear-gradient(120deg,#1d4ed8,#7c3aed)}
-.best-card.b{background:linear-gradient(120deg,#7c3aed,#db2777)}
-.best-card::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.11);right:-60px;bottom:-70px}
-.best-card h3{font-size:21px;font-weight:800;margin-bottom:8px;position:relative;z-index:2}
-.best-card p{font-size:13.5px;opacity:.93;margin-bottom:16px;position:relative;z-index:2}
-.best-card .btn{align-self:flex-start;position:relative;z-index:2}
-
-/* ============ FOOTER ============ */
-.footer{background:#0f172a;color:#cbd5e1;padding:52px 0 0;margin-top:20px}
-.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:32px;padding-bottom:40px}
-.foot-brand .logo-text{color:#fff}
-.foot-brand p{font-size:13px;line-height:1.75;margin:14px 0 18px;color:#94a3b8;max-width:290px}
-.socials{display:flex;gap:10px}
-.socials a{
-  width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);
-  display:grid;place-items:center;font-size:15px;transition:.2s;
-}
-.socials a:hover{background:var(--grad);transform:translateY(-3px)}
-.foot-col h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
-.foot-col ul{display:flex;flex-direction:column;gap:10px}
-.foot-col a{font-size:13px;color:#94a3b8;transition:.18s}
-.foot-col a:hover{color:#fff;padding-left:4px}
-.foot-news p{font-size:13px;color:#94a3b8;margin-bottom:14px;line-height:1.6}
-.news-form{display:flex;gap:8px}
-.news-form input{
-  flex:1;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
-  background:rgba(255,255,255,.06);color:#fff;outline:none;font-size:13px;min-width:0;
-}
-.news-form input::placeholder{color:#64748b}
-.news-form input:focus{border-color:var(--blue)}
-.news-form button{
-  background:var(--grad);color:#fff;padding:0 18px;border-radius:10px;font-weight:600;font-size:13px;
-  transition:.2s;white-space:nowrap;
-}
-.news-form button:hover{filter:brightness(1.1)}
-.foot-bottom{
-  border-top:1px solid rgba(255,255,255,.09);padding:20px 0;display:flex;
-  align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#64748b;
-}
-.foot-bottom .pay{display:flex;gap:8px;flex-wrap:wrap}
-.foot-bottom .pay span{
-  background:rgba(255,255,255,.07);padding:5px 11px;border-radius:7px;font-size:11.5px;font-weight:600;color:#cbd5e1;
-}
-
-/* ============ CART DRAWER ============ */
-.overlay{
-  position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);
-  opacity:0;visibility:hidden;transition:.28s;z-index:1000;
-}
-.overlay.show{opacity:1;visibility:visible}
-
-.drawer{
-  position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;
-  z-index:1001;display:flex;flex-direction:column;transform:translateX(100%);
-  transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-10px 0 40px rgba(0,0,0,.18);
-}
-.drawer.show{transform:translateX(0)}
-.drawer-head{
-  padding:20px 22px;border-bottom:1px solid var(--line);display:flex;
-  align-items:center;justify-content:space-between;
-}
-.drawer-head h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:9px}
-.close-btn{
-  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
-  background:var(--bg);font-size:17px;color:#64748b;transition:.18s;
-}
-.close-btn:hover{background:#fee2e2;color:var(--red)}
-.drawer-body{flex:1;overflow-y:auto;padding:18px 22px}
-.drawer-body::-webkit-scrollbar{width:6px}
-.drawer-body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
-.drawer-foot{padding:18px 22px;border-top:1px solid var(--line);background:var(--bg)}
-
-.cart-item{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
-.cart-item:last-child{border-bottom:none}
-.cart-thumb{
-  width:62px;height:62px;border-radius:11px;display:grid;place-items:center;font-size:26px;flex-shrink:0;
-}
-.cart-info{flex:1;min-width:0}
-.cart-info h5{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:5px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cart-info .cprice{font-size:14px;font-weight:700;color:var(--blue-dark)}
-.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
-.qty button{
-  width:26px;height:26px;border-radius:7px;background:var(--blue-light);color:var(--blue-dark);
-  font-weight:700;font-size:14px;display:grid;place-items:center;transition:.16s;
-}
-.qty button:hover{background:var(--blue);color:#fff}
-.qty span{font-size:13px;font-weight:600;min-width:18px;text-align:center}
-.remove-item{font-size:11.5px;color:var(--red);font-weight:600;margin-left:auto;transition:.16s}
-.remove-item:hover{text-decoration:underline}
-
-.empty-state{text-align:center;padding:52px 20px;color:var(--muted)}
-.empty-state .em{font-size:52px;margin-bottom:14px;opacity:.5}
-.empty-state h4{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
-.empty-state p{font-size:13px}
-
-.coupon-row{display:flex;gap:8px;margin-bottom:14px}
-.coupon-row input{
-  flex:1;padding:10px 14px;border-radius:10px;border:1px dashed #cbd5e1;background:#fff;
-  font-size:13px;outline:none;text-transform:uppercase;
-}
-.coupon-row input:focus{border-color:var(--blue)}
-.coupon-row button{
-  padding:0 18px;border-radius:10px;background:var(--blue-light);color:var(--blue-dark);
-  font-weight:600;font-size:13px;transition:.18s;
-}
-.coupon-row button:hover{background:var(--blue);color:#fff}
-
-.sum-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px;color:#475569}
-.sum-row.total{font-size:16px;font-weight:800;color:var(--text);padding-top:11px;border-top:1px dashed #cbd5e1;margin-top:11px}
-.sum-row .free{color:var(--green);font-weight:600}
-.sum-row .disc{color:var(--green);font-weight:600}
-
-/* ============ MODALS ============ */
+footer p{color:#b8c5d5;font-size:13px;margin-top:10px}
 .modal{
-  position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:20px;
-  opacity:0;visibility:hidden;transition:.26s;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:500;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
 }
-.modal.show{opacity:1;visibility:visible}
-.modal-card{
-  background:#fff;border-radius:20px;width:min(460px,100%);max-height:90vh;overflow-y:auto;
-  box-shadow:0 30px 70px rgba(0,0,0,.28);transform:scale(.94) translateY(12px);transition:.28s;
+.modal-box{
+  width:100%;
+  max-width:500px;
+  max-height:90vh;
+  overflow:auto;
+  background:white;
+  border-radius:13px;
+  padding:25px;
 }
-.modal.show .modal-card{transform:scale(1) translateY(0)}
-.modal-head{
-  padding:22px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;
-  background:var(--grad-soft);border-radius:20px 20px 0 0;
+.modal-box h2{color:var(--navy);margin-bottom:18px}
+.close{
+  float:right;
+  border:0;
+  background:#eee;
+  border-radius:50%;
+  padding:7px 11px;
 }
-.modal-head h3{font-size:17px;font-weight:700}
-.modal-body{padding:24px}
-.modal-body .field{margin-bottom:16px}
-.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px;color:#334155}
-.field input,.field select,.field textarea{
-  width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);
-  font-size:13.5px;outline:none;transition:.18s;background:#fff;color:var(--text);
+.modal-box input,.modal-box textarea,.modal-box select{
+  width:100%;
+  padding:13px;
+  margin-bottom:12px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-family:inherit;
 }
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.10);
+.modal-box textarea{height:85px;resize:vertical}
+.submit-btn{
+  width:100%;
+  background:var(--yellow);
+  color:var(--navy);
+  border:0;
+  padding:14px;
+  border-radius:6px;
+  font-weight:bold;
 }
-.field textarea{resize:vertical;min-height:78px}
-.field .err{font-size:11.5px;color:var(--red);margin-top:5px;display:none}
-.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red)}
-.field.invalid .err{display:block}
-
-.tabs{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:12px;margin-bottom:20px}
-.tab{flex:1;padding:10px;border-radius:9px;font-size:13.5px;font-weight:600;color:#64748b;transition:.18s}
-.tab.active{background:#fff;color:var(--blue-dark);box-shadow:var(--shadow-sm)}
-
-.slot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.slot{
-  padding:11px;border-radius:10px;border:1.5px solid var(--line);text-align:center;
-  font-size:12.5px;font-weight:600;color:#475569;transition:.18s;cursor:pointer;
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
 }
-.slot:hover{border-color:var(--blue);color:var(--blue-dark)}
-.slot.active{background:var(--grad);color:#fff;border-color:transparent}
-
-.charge-box{background:var(--bg);border-radius:12px;padding:16px;margin-bottom:16px}
-.charge-box .sum-row:last-child{margin-bottom:0}
-  /* ============ TOAST ============ */
-.toast-wrap{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:10px;align-items:center}
-.toast{
-  background:#0f172a;color:#fff;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:500;
-  box-shadow:0 12px 32px rgba(0,0,0,.28);display:flex;align-items:center;gap:10px;
-  animation:toastIn .3s cubic-bezier(.4,0,.2,1);max-width:90vw;
-}
-.toast.ok{background:linear-gradient(135deg,#059669,#10b981)}
-.toast.err{background:linear-gradient(135deg,#dc2626,#ef4444)}
-@keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-
-/* ============ RESPONSIVE ============ */
-@media (max-width:1100px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-side{flex-direction:row}
-  .cat-grid{grid-template-columns:repeat(4,1fr)}
-  .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .foot-grid{grid-template-columns:1.4fr 1fr 1fr;gap:26px}
-}
-@media (max-width:900px){
+.cart-item button{border:0;background:#ffe4e4;color:red;padding:5px 8px}
+#message{text-align:center;margin-top:12px;font-size:14px}
+@media(max-width:850px){
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .categories{grid-template-columns:repeat(2,1fr)}
   .trust-grid{grid-template-columns:repeat(2,1fr)}
-  .welcome-inner{grid-template-columns:1fr;gap:26px}
-  .welcome{padding:28px 24px}
-  .offer-grid{grid-template-columns:1fr}
-  .best-grid{grid-template-columns:1fr}
-  .header-inner{gap:14px}
-  .search-btn span{display:none}
-  .search-btn{padding:9px 13px}
-  .hact .label{display:none}
-  .hact-login .label{display:inline}
+  .hero h1{font-size:37px}
+  nav{gap:12px}
 }
-@media (max-width:768px){
-  .topbar .hide-sm{display:none}
-  .header-inner{height:66px;gap:10px}
-  .logo-text{font-size:19px}
-  .logo-mark{width:34px;height:34px;font-size:17px}
-  .navbar{top:66px}
-  .hero-banner{padding:34px 26px;min-height:auto}
-  .hero-side{flex-direction:column}
-  .cat-grid{grid-template-columns:repeat(3,1fr)}
-  .svc-grid{grid-template-columns:1fr}
-  .mega{width:min(92vw,480px);grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr 1fr;gap:26px}
-  .foot-brand{grid-column:1/-1}
-  .foot-news{grid-column:1/-1}
-}
-@media (max-width:560px){
-  .trust-grid{grid-template-columns:1fr}
-  .cat-grid{grid-template-columns:repeat(2,1fr)}
-  .prod-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .deals-row .pcard{min-width:200px;max-width:200px}
-  .pcard-emoji{font-size:46px}
-  .section{padding:28px 0}
-  .section-head h2{font-size:18px}
-  .welcome-stats{grid-template-columns:1fr 1fr}
-  .foot-grid{grid-template-columns:1fr}
-  .hero-banner h1{font-size:26px}
-  .slot-grid{grid-template-columns:1fr}
-  .modal-body{padding:18px}
-  .drawer{width:100%}
+@media(max-width:600px){
+  .topbar{flex-wrap:wrap}
+  nav{order:3;width:100%;justify-content:space-between;gap:8px}
+  nav a{font-size:12px}
+  .logo{font-size:23px}
+  .hero{padding:55px 20px}
+  .hero-inner{flex-direction:column;text-align:center}
+  .hero h1{font-size:34px}
+  .hero-box{width:100%;height:170px;font-size:75px}
+  .product-grid{gap:10px}
+  .product-img{height:145px}
+  .product-info{padding:11px}
+  .product-info h3{font-size:14px}
+  .price{font-size:17px}
+  .service-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
-<!-- ================= TOP BAR ================= -->
-<div class="topbar">
-  <div class="container">
-    <div class="topbar-left">
-      <span>🚚 Free Delivery on orders above ₹499</span>
-      <span class="hide-sm">🛠️ Verified Service Professionals</span>
-    </div>
-    <div class="topbar-right">
-      <span class="hide-sm">📞 1800-123-4567</span>
-      <span>🇮🇳 India</span>
-    </div>
-  </div>
-</div>
+<header>
+  <div class="topbar">
+    <a href="#" class="logo">VOL<span>TERA</span></a>
 
-<!-- ================= HEADER ================= -->
-<header class="header">
-  <div class="container header-inner">
-    <a href="#" class="logo" aria-label="Voltera Home">
-      <span class="logo-mark">⚡</span>
-      <span class="logo-text">VOLTERA</span>
-    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </nav>
 
-    <form class="search" id="searchForm" role="search">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round">
-        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-      </svg>
-      <input type="text" id="searchInput" placeholder="Search for products, brands and services..." autocomplete="off" />
-      <button type="submit" class="search-btn"><span>Search</span></button>
-    </form>
-
-    <div class="header-actions">
-      <button class="hact hact-login" id="loginBtn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-        </svg>
-        <span class="label" id="loginLabel">Login</span>
-      </button>
-
-      <button class="hact" id="wishlistBtn" title="Wishlist">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/>
-        </svg>
-        <span class="label">Wishlist</span>
-        <span class="badge" id="wishBadge">0</span>
-      </button>
-
-      <button class="hact" id="cartBtn" title="Cart">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-          <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
-        </svg>
-        <span class="label">Cart</span>
-        <span class="badge" id="cartBadge">0</span>
-      </button>
-    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart (<span id="cartCount">0</span>)
+    </button>
   </div>
 </header>
-<!-- ================= NAVBAR ================= -->
-<nav class="navbar">
-  <div class="container nav-inner">
-    <div class="cat-wrap" id="catWrap">
-      <button class="cat-btn" id="catBtn">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <path d="M3 6h18M3 12h18M3 18h18"/>
-        </svg>
-        All Categories
-        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-          <path d="M6 9l6 6 6-6"/>
-        </svg>
-      </button>
-      <div class="mega" id="megaMenu"></div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Smart Living.<br><span>Reliable Solutions.</span></h1>
+      <p>
+        Discover quality home appliances, electrical products
+        and professional electrical engineering services
+        with VOLTERA.
+      </p>
+      <a href="#products" class="primary-btn">Explore Products →</a>
     </div>
 
-    <a href="#home" class="nav-link active">Home</a>
-    <a href="#deals" class="nav-link">Top Deals</a>
-    <a href="#categories" class="nav-link">Shop by Category</a>
-    <a href="#services" class="nav-link">Voltera Services</a>
-    <a href="#featured" class="nav-link">Featured</a>
-    <a href="#offers" class="nav-link">Special Offers</a>
-    <a href="#footer" class="nav-link">Help &amp; Support</a>
-  </div>
-</nav>
-
-<!-- ================= HERO ================= -->
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div class="hero-banner">
-      <div class="hero-content">
-        <span class="hero-pill">⚡ INDIA'S HYBRID MARKETPLACE</span>
-        <h1>Shop Everything.<br>Book <span>Any Service.</span></h1>
-        <p>From the latest electronics to trusted home services — VOLTERA brings shopping and service booking together on one powerful platform.</p>
-        <div class="hero-btns">
-          <a href="#featured" class="btn btn-white">Shop Now →</a>
-          <a href="#services" class="btn btn-outline">Book a Service</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-side">
-      <div class="side-card one">
-        <h3>Up to 60% Off</h3>
-        <p>On top electronics &amp; fashion brands this week.</p>
-        <a href="#deals" class="btn btn-primary btn-sm">Grab Deal</a>
-        <span class="side-emoji">🎁</span>
-      </div>
-      <div class="side-card two">
-        <h3>Services @ ₹199</h3>
-        <p>AC servicing, deep cleaning &amp; more by experts.</p>
-        <a href="#services" class="btn btn-primary btn-sm">Book Now</a>
-        <span class="side-emoji">🛠️</span>
-      </div>
-    </div>
+    <div class="hero-box">⚡</div>
   </div>
 </section>
 
-<!-- ================= TRUST STRIP ================= -->
-<section class="trust">
-  <div class="container trust-grid">
-    <div class="trust-card">
-      <div class="trust-icon">🚚</div>
-      <div><h4>Free Delivery</h4><p>On orders above ₹499</p></div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-icon">↩️</div>
-      <div><h4>Easy Returns</h4><p>7-day hassle-free returns</p></div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-icon">🔒</div>
-      <div><h4>Secure Payments</h4><p>100% safe &amp; encrypted</p></div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-icon">🎧</div>
-      <div><h4>Customer Support</h4><p>24×7 assistance available</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WELCOME ================= -->
 <section class="section">
-  <div class="container">
-    <div class="welcome">
-      <div class="welcome-inner">
-        <div>
-          <h2>Welcome to <em>VOLTERA</em></h2>
-          <p>VOLTERA is a next-generation hybrid marketplace that combines the convenience of online shopping with the reliability of professional home services. Discover millions of products across 10+ categories and book verified experts for cleaning, repairs, and maintenance — all in one place.</p>
-          <p>Every order is backed by secure payments, transparent pricing, real-time tracking and a dedicated support team. Whether it's a new smartphone or a quick AC service, VOLTERA has you covered.</p>
-          <a href="#categories" class="link">Explore Categories →</a>
-        </div>
-        <div class="welcome-stats">
-          <div class="stat"><b>10K+</b><span>Products Listed</span></div>
-          <div class="stat"><b>500+</b><span>Home Services</span></div>
-          <div class="stat"><b>50K+</b><span>Happy Customers</span></div>
-          <div class="stat"><b>4.7★</b><span>Average Rating</span></div>
-        </div>
+  <div class="section-heading">
+    <h2>Shop By Category</h2>
+    <p>Explore our product collections</p>
+  </div>
+
+  <div class="categories">
+    <div class="category" onclick="filterCategory('All')">
+      <div>🏠</div><b>All Products</b>
+    </div>
+    <div class="category" onclick="filterCategory('Home Appliances')">
+      <div>🧊</div><b>Home Appliances</b>
+    </div>
+    <div class="category" onclick="filterCategory('Electrical')">
+      <div>💡</div><b>Electrical</b>
+    </div>
+    <div class="category" onclick="filterCategory('Lighting')">
+      <div>💡</div><b>Lighting</b>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-heading">
+    <h2>Our Products</h2>
+    <p>Quality products for smarter living</p>
+  </div>
+
+  <div class="toolbar">
+    <input id="searchInput" type="search"
+      placeholder="Search products..." oninput="renderProducts()">
+
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="All">All Categories</option>
+    </select>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <div class="empty">Loading products...</div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-heading">
+      <h2>Electrical Engineering Services</h2>
+      <p>Professional solutions for homes and businesses</p>
+    </div>
+
+    <div class="service-grid" id="serviceGrid">
+      <div class="service-card">
+        <div>🏠</div>
+        <h3>Home Electrical Services</h3>
+        <p>Electrical installation, maintenance and troubleshooting.</p>
+        <button onclick="openBooking('Home Electrical Services')">Book Now</button>
+      </div>
+
+      <div class="service-card">
+        <div>🏢</div>
+        <h3>Commercial Services</h3>
+        <p>Electrical solutions for offices, shops and commercial buildings.</p>
+        <button onclick="openBooking('Commercial Services')">Book Now</button>
+      </div>
+
+      <div class="service-card">
+        <div>⚡</div>
+        <h3>Electrical Maintenance</h3>
+        <p>Inspection, repair and electrical maintenance services.</p>
+        <button onclick="openBooking('Electrical Maintenance')">Book Now</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SPECIAL OFFERS ================= -->
-<section class="section" id="offers">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Special Offers</h2>
-        <p class="sub">Handpicked deals &amp; limited-time savings</p>
-      </div>
-      <a href="#featured" class="link">View All →</a>
-    </div>
-    <div class="offer-grid">
-      <div class="offer-card">
-        <span class="oc-tag">Limited Time</span>
-        <h3>60% OFF</h3>
-        <p>On premium electronics &amp; gadgets</p>
-        <button class="oc-btn" data-offer="electronics">Shop Now</button>
-      </div>
-      <div class="offer-card">
-        <span class="oc-tag">New User</span>
-        <h3>₹500 OFF</h3>
-        <p>Use code <b>VOLTERA10</b> on your first order</p>
-        <button class="oc-btn" data-offer="all">Claim Now</button>
-      </div>
-      <div class="offer-card">
-        <span class="oc-tag">Services</span>
-        <h3>Flat 30% OFF</h3>
-        <p>On all home cleaning bookings</p>
-        <button class="oc-btn" data-offer="services">Book Service</button>
-      </div>
-    </div>
+<section class="section" id="about">
+  <div class="section-heading">
+    <h2>Why Choose VOLTERA?</h2>
+    <p>Smart products. Reliable engineering solutions.</p>
+  </div>
+
+  <div class="trust-grid">
+    <div class="trust-card"><div>⭐</div><b>Quality Products</b></div>
+    <div class="trust-card"><div>⚡</div><b>Expert Solutions</b></div>
+    <div class="trust-card"><div>🛡️</div><b>Reliable Service</b></div>
+    <div class="trust-card"><div>🤝</div><b>Customer Support</b></div>
   </div>
 </section>
 
-<!-- ================= TOP DEALS ================= -->
-<section class="section" id="deals">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Top Deals for You</h2>
-        <p class="sub">Best prices on trending products</p>
-      </div>
-      <a href="#featured" class="link">View All →</a>
-    </div>
-    <div class="deals-row" id="dealsRow"></div>
-  </div>
-</section>
-
-<!-- ================= SHOP BY CATEGORY ================= -->
-<section class="section" id="categories">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Shop by Category</h2>
-        <p class="sub">Browse our 10 major product categories</p>
-      </div>
-    </div>
-    <div class="cat-grid" id="catGrid"></div>
-  </div>
-</section>
-
-<!-- ================= POPULAR SERVICES ================= -->
-<section class="services-sec" id="services">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Popular Services</h2>
-        <p class="sub">Verified professionals · Transparent pricing · On-time service</p>
-      </div>
-      <a href="#services" class="link">All Services →</a>
-    </div>
-    <div class="svc-grid" id="svcGrid"></div>
-  </div>
-</section>
-
-<!-- ================= FEATURED PRODUCTS ================= -->
-<section class="section" id="featured">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2>Featured Products</h2>
-        <p class="sub">Top-rated picks from our sellers</p>
-      </div>
-    </div>
-    <div class="filter-bar" id="filterBar"></div>
-    <div class="prod-grid" id="prodGrid"></div>
-  </div>
-</section>
-<!-- ================= BEST OFFERS ================= -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div><h2>Best Offers</h2><p class="sub">Unmissable savings across the store</p></div>
-    </div>
-    <div class="best-grid">
-      <div class="best-card a">
-        <h3>Mega Electronics Sale</h3>
-        <p>Up to 55% off on mobiles, laptops, audio &amp; more. Limited stock available.</p>
-        <a href="#featured" class="btn btn-white btn-sm">Explore Now</a>
-      </div>
-      <div class="best-card b">
-        <h3>Home Services Bonanza</h3>
-        <p>Flat 30% off on all cleaning &amp; repair services. Book your slot today.</p>
-        <a href="#services" class="btn btn-white btn-sm">Book Service</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer class="footer" id="footer">
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a href="#" class="logo">
-          <span class="logo-mark">⚡</span>
-          <span class="logo-text">VOLTERA</span>
-        </a>
-        <p>India's hybrid marketplace for shopping and home services. Buy products, book trusted professionals, all in one place.</p>
-        <div class="socials">
-          <a href="#" title="Facebook">f</a>
-          <a href="#" title="Twitter">𝕏</a>
-          <a href="#" title="Instagram">📷</a>
-          <a href="#" title="YouTube">▶</a>
-        </div>
-      </div>
-
-      <div class="foot-col">
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="#categories">Mobiles &amp; Tablets</a></li>
-          <li><a href="#categories">Laptops &amp; Computers</a></li>
-          <li><a href="#categories">Electronics</a></li>
-          <li><a href="#categories">Home &amp; Kitchen</a></li>
-          <li><a href="#categories">Fashion</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#services">Home Cleaning</a></li>
-          <li><a href="#services">AC Services</a></li>
-          <li><a href="#services">Electrical</a></li>
-          <li><a href="#services">Plumbing</a></li>
-          <li><a href="#services">Appliance Repair</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Contact Us</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms &amp; Conditions</a></li>
-        </ul>
-      </div>
-
-      <div class="foot-col foot-news">
-        <h4>Stay Updated</h4>
-        <p>Subscribe for exclusive offers, new arrivals and service discounts.</p>
-        <form class="news-form" id="newsForm">
-          <input type="email" id="newsEmail" placeholder="Enter your email" />
-          <button type="submit">Join</button>
-        </form>
-      </div>
-    </div>
-
-    <div class="foot-bottom">
-      <span>© 2025 VOLTERA. All rights reserved.</span>
-      <div class="pay">
-        <span>UPI</span><span>Google Pay</span><span>PhonePe</span><span>Paytm</span>
-        <span>Visa</span><span>Mastercard</span><span>Net Banking</span><span>COD</span>
-      </div>
-    </div>
-  </div>
+<footer>
+  <div class="logo">VOL<span>TERA</span></div>
+  <p>Smart Living. Reliable Solutions.</p>
+  <p>Home Appliances | Electrical Products | Engineering Services</p>
+  <p>© 2026 VOLTERA. All Rights Reserved.</p>
 </footer>
 
-<!-- ================= OVERLAY ================= -->
-<div class="overlay" id="overlay"></div>
 
-<!-- ================= CART DRAWER ================= -->
-<aside class="drawer" id="cartDrawer" aria-label="Shopping Cart">
-  <div class="drawer-head">
-    <h3>🛒 Your Cart <span id="cartCountLabel" style="font-size:13px;color:#64748b;font-weight:500"></span></h3>
-    <button class="close-btn" id="closeCart">✕</button>
-  </div>
-  <div class="drawer-body" id="cartBody"></div>
-  <div class="drawer-foot" id="cartFoot" style="display:none">
-    <div class="coupon-row">
-      <input type="text" id="couponInput" placeholder="Enter coupon code" />
-      <button id="applyCoupon">Apply</button>
-    </div>
-    <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">₹0</span></div>
-    <div class="sum-row"><span>Discount</span><span class="disc" id="sumDiscount">−₹0</span></div>
-    <div class="sum-row"><span>Delivery</span><span class="free" id="sumDelivery">FREE</span></div>
-    <div class="sum-row total"><span>Total</span><span id="sumTotal">₹0</span></div>
-    <button class="btn btn-primary btn-block" id="checkoutBtn" style="margin-top:14px">Proceed to Checkout</button>
-  </div>
-</aside>
+<!-- CART MODAL -->
 
-<!-- ================= WISHLIST DRAWER ================= -->
-<aside class="drawer" id="wishDrawer" aria-label="Wishlist">
-  <div class="drawer-head">
-    <h3>❤️ My Wishlist</h3>
-    <button class="close-btn" id="closeWish">✕</button>
-  </div>
-  <div class="drawer-body" id="wishBody"></div>
-</aside>
+<div class="modal" id="cartModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('cartModal')">✕</button>
+    <h2>Your Shopping Cart</h2>
 
-<!-- ================= LOGIN MODAL ================= -->
-<div class="modal" id="loginModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>Welcome to VOLTERA</h3>
-      <button class="close-btn" data-close="loginModal">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="tabs">
-        <button class="tab active" data-tab="login">Login</button>
-        <button class="tab" data-tab="signup">Sign Up</button>
-      </div>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal" style="margin:18px 0">Total: ₹0</h3>
 
-      <form id="loginForm">
-        <div class="field">
-          <label>Email Address</label>
-          <input type="email" id="loginEmail" placeholder="you@example.com" />
-          <div class="err">Please enter a valid email address</div>
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" id="loginPass" placeholder="••••••••" />
-          <div class="err">Password must be at least 6 characters</div>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Login to Account</button>
-      </form>
-
-      <form id="signupForm" style="display:none">
-        <div class="field">
-          <label>Full Name</label>
-          <input type="text" id="signupName" placeholder="Your full name" />
-          <div class="err">Please enter your name</div>
-        </div>
-        <div class="field">
-          <label>Email Address</label>
-          <input type="email" id="signupEmail" placeholder="you@example.com" />
-          <div class="err">Please enter a valid email address</div>
-        </div>
-        <div class="field">
-          <label>Mobile Number</label>
-          <input type="tel" id="signupPhone" placeholder="10-digit mobile number" />
-          <div class="err">Enter a valid 10-digit mobile number</div>
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" id="signupPass" placeholder="Minimum 6 characters" />
-          <div class="err">Password must be at least 6 characters</div>
-        </div>
-        <div class="field">
-          <label>Register As</label>
-          <select id="signupRole">
-            <option value="customer">Customer</option>
-            <option value="seller">Seller</option>
-            <option value="professional">Service Professional</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
-      </form>
-    </div>
+    <button class="submit-btn" onclick="openCheckout()">
+      Proceed to Checkout
+    </button>
   </div>
 </div>
 
-<!-- ================= SERVICE BOOKING MODAL ================= -->
+
+<!-- CHECKOUT MODAL -->
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('checkoutModal')">✕</button>
+    <h2>Complete Your Order</h2>
+
+    <form id="orderForm">
+      <input name="name" placeholder="Customer Name" required>
+      <input name="phone" placeholder="Mobile Number" type="tel"
+        pattern="[0-9]{10}" maxlength="10" required>
+      <textarea name="address" placeholder="Full Delivery Address" required></textarea>
+
+      <button class="submit-btn" type="submit">Place Order</button>
+    </form>
+
+    <div id="orderMessage"></div>
+  </div>
+</div>
+
+
+<!-- SERVICE BOOKING MODAL -->
+
 <div class="modal" id="bookingModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3 id="bookingTitle">Book Service</h3>
-      <button class="close-btn" data-close="bookingModal">✕</button>
-    </div>
-    <div class="modal-body">
-      <form id="bookingForm">
-        <div class="field">
-          <label>Select Service</label>
-          <select id="bookService"></select>
-          <div class="err">Please select a service</div>
-        </div>
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('bookingModal')">✕</button>
+    <h2>Book Electrical Service</h2>
 
-        <div class="field">
-          <label>Select Date</label>
-          <input type="date" id="bookDate" />
-          <div class="err">Please choose a date</div>
-        </div>
+    <form id="bookingForm">
+      <input name="name" placeholder="Your Name" required>
+      <input name="phone" placeholder="Mobile Number" type="tel"
+        pattern="[0-9]{10}" maxlength="10" required>
+      <textarea name="address" placeholder="Full Address" required></textarea>
+      <input name="service" id="serviceName" placeholder="Service Name" required>
+      <textarea name="message" placeholder="Describe Your Requirement"></textarea>
 
-        <div class="field">
-          <label>Select Time Slot</label>
-          <div class="slot-grid" id="slotGrid">
-            <div class="slot" data-slot="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</div>
-            <div class="slot" data-slot="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</div>
-            <div class="slot" data-slot="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</div>
-            <div class="slot" data-slot="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</div>
-          </div>
-          <div class="err" id="slotErr">Please select a time slot</div>
-        </div>
+      <button class="submit-btn" type="submit">Submit Booking</button>
+    </form>
 
-        <div class="field">
-          <label>Service Address</label>
-          <textarea id="bookAddress" placeholder="House / Flat no., Street, Area, City, PIN code"></textarea>
-          <div class="err">Please enter your complete address</div>
-        </div>
-
-        <div class="charge-box">
-          <div class="sum-row"><span>Service Charge</span><span id="chgService">₹0</span></div>
-          <div class="sum-row"><span>Visit Fee</span><span id="chgVisit">₹49</span></div>
-          <div class="sum-row total"><span>Total Payable</span><span id="chgTotal">₹0</span></div>
-        </div>
-
-        <div class="field">
-          <label>Payment Method</label>
-          <select id="bookPayment">
-            <option value="UPI">UPI</option>
-            <option value="Google Pay">Google Pay</option>
-            <option value="PhonePe">PhonePe</option>
-            <option value="Paytm">Paytm</option>
-            <option value="Debit Card">Debit Card</option>
-            <option value="Credit Card">Credit Card</option>
-            <option value="Net Banking">Net Banking</option>
-            <option value="Cash on Delivery">Cash on Delivery</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
-      </form>
-    </div>
-  </div>
-</div>
-<!-- ================= PRODUCT DETAIL MODAL ================= -->
-<div class="modal" id="productModal">
-  <div class="modal-card" style="width:min(620px,100%)">
-    <div class="modal-head">
-      <h3 id="pmTitle">Product Details</h3>
-      <button class="close-btn" data-close="productModal">✕</button>
-    </div>
-    <div class="modal-body" id="pmBody"></div>
+    <div id="bookingMessage"></div>
   </div>
 </div>
 
-<!-- ================= TOASTS ================= -->
-<div class="toast-wrap" id="toastWrap"></div>
 
 <script>
-/* =========================================================
-   VOLTERA — APPLICATION LOGIC
-   ========================================================= */
 
-/* ---------- DATA ---------- */
-const GRADS = [
-  'linear-gradient(135deg,#2563eb,#7c3aed)',
-  'linear-gradient(135deg,#7c3aed,#a855f7)',
-  'linear-gradient(135deg,#1d4ed8,#3b82f6)',
-  'linear-gradient(135deg,#6366f1,#8b5cf6)',
-  'linear-gradient(135deg,#0ea5e9,#2563eb)',
-  'linear-gradient(135deg,#8b5cf6,#ec4899)',
-  'linear-gradient(135deg,#2563eb,#06b6d4)',
-  'linear-gradient(135deg,#4f46e5,#7c3aed)'
-];
+/* VOLTERA GOOGLE SHEETS BACKEND */
 
-const PRODUCTS = [
-  { id:1,  name:"Voltera Nova 5G Smartphone (8GB/128GB)", cat:"Mobiles & Tablets", brand:"Voltera", price:15999, mrp:21999, rating:4.5, reviews:1284, icon:"📱", tag:"Best Seller", hot:true },
-  { id:2,  name:"UltraBook Pro 14 Laptop (i7/16GB/512GB)", cat:"Laptops & Computers", brand:"Nexon", price:54990, mrp:72990, rating:4.6, reviews:842, icon:"💻", tag:"Top Rated" },
-  { id:3,  name:"Wireless Noise Cancelling Headphones", cat:"Electronics", brand:"SoundMax", price:2999, mrp:5999, rating:4.3, reviews:2310, icon:"🎧", tag:"50% Off", hot:true },
-  { id:4,  name:"Smart LED TV 43 inch Full HD", cat:"Electronics", brand:"Visionix", price:21999, mrp:32999, rating:4.4, reviews:956, icon:"📺", tag:"Deal" },
-  { id:5,  name:"Stainless Steel Mixer Grinder 750W", cat:"Home & Kitchen", brand:"KitchenPro", price:2499, mrp:3999, rating:4.2, reviews:1533, icon:"🍳", tag:"Popular" },
-  { id:6,  name:"Premium Cotton Casual Shirt", cat:"Fashion", brand:"UrbanThread", price:899, mrp:1799, rating:4.1, reviews:642, icon:"👕", tag:"50% Off" },
-  { id:7,  name:"Vitamin C Face Serum 30ml", cat:"Beauty & Personal Care", brand:"GlowUp", price:549, mrp:999, rating:4.4, reviews:1876, icon:"🧴", tag:"Trending" },
-  { id:8,  name:"Adjustable Dumbbell Set 20kg", cat:"Sports & Fitness", brand:"FitCore", price:3499, mrp:5499, rating:4.5, reviews:521, icon:"🏋️", tag:"Top Rated" },
-  { id:9,  name:"Baby Diapers Pants (Pack of 3)", cat:"Toys & Baby Care", brand:"TinyCare", price:1299, mrp:1799, rating:4.3, reviews:2104, icon:"🍼", tag:"Value Pack" },
-  { id:10, name:"Notebook Set — 5 Ruled Notebooks", cat:"Books & Stationery", brand:"PaperOne", price:349, mrp:599, rating:4.2, reviews:389, icon:"📚", tag:"Combo" },
-  { id:11, name:"Leather Wallet with RFID Protection", cat:"Accessories", brand:"Vault", price:699, mrp:1499, rating:4.4, reviews:1276, icon:"👛", tag:"53% Off", hot:true },
-  { id:12, name:"Smart Watch with AMOLED Display", cat:"Electronics", brand:"PulseTech", price:4999, mrp:8999, rating:4.3, reviews:1650, icon:"⌚", tag:"Hot Deal", hot:true },
-  { id:13, name:"Tablet 10.1 inch (4GB/64GB)", cat:"Mobiles & Tablets", brand:"Voltera", price:12999, mrp:17999, rating:4.2, reviews:487, icon:"📲", tag:"New" },
-  { id:14, name:"Ergonomic Office Chair Mesh", cat:"Home & Kitchen", brand:"ComfortX", price:7499, mrp:11999, rating:4.4, reviews:312, icon:"🪑", tag:"Premium" },
-  { id:15, name:"Bluetooth Speaker Waterproof", cat:"Electronics", brand:"SoundMax", price:1799, mrp:3299, rating:4.3, reviews:2341, icon:"🔊", tag:"Best Seller", hot:true },
-  { id:16, name:"Running Shoes Lightweight", cat:"Sports & Fitness", brand:"FitCore", price:2299, mrp:4499, rating:4.2, reviews:1088, icon:"👟", tag:"49% Off" }
-];
+const API_URL =
+"https://script.google.com/macros/s/AKfycbz8qmICG3bSd4iK9Z0NE-xDfxopTiJG9m_T_DdxC821ViIiJu2hRPXAQG8pFUwukDxtGQ/exec";
 
-const CATEGORIES = [
-  { name:"Mobiles & Tablets",        icon:"📱", count:"1,240+" },
-  { name:"Laptops & Computers",      icon:"💻", count:"680+" },
-  { name:"Electronics",              icon:"📺", count:"2,150+" },
-  { name:"Home & Kitchen",           icon:"🏠", count:"1,890+" },
-  { name:"Fashion",                  icon:"👕", count:"3,420+" },
-  { name:"Beauty & Personal Care",   icon:"💄", count:"1,560+" },
-  { name:"Sports & Fitness",         icon:"🏋️", count:"940+" },
-  { name:"Toys & Baby Care",         icon:"🧸", count:"760+" },
-  { name:"Books & Stationery",       icon:"📚", count:"1,120+" },
-  { name:"Accessories",              icon:"👛", count:"2,300+" }
-];
+let products = [];
+let cart = [];
 
-const SERVICES = [
-  {
-    id:"cleaning", title:"Home Cleaning", icon:"🧹", desc:"Deep cleaning by trained experts",
-    items:[
-      { name:"Full Home Cleaning", price:2499 },
-      { name:"Bathroom Cleaning", price:499 },
-      { name:"Kitchen Cleaning", price:899 },
-      { name:"Sofa Cleaning", price:699 },
-      { name:"Carpet Cleaning", price:599 }
-    ]
-  },
-  {
-    id:"ac", title:"AC Services", icon:"❄️", desc:"Installation, repair & servicing",
-    items:[
-      { name:"AC Installation", price:1499 },
-      { name:"AC Uninstallation", price:899 },
-      { name:"AC Repair", price:599 },
-      { name:"AC Gas Filling", price:1999 },
-      { name:"AC Servicing", price:499 }
-    ]
-  },
-  {
-    id:"electrical", title:"Electrical Services", icon:"💡", desc:"Certified electricians at your door",
-    items:[
-      { name:"Fan Installation", price:299 },
-      { name:"Switchboard Repair", price:349 },
-      { name:"Wiring", price:999 },
-      { name:"Light Installation", price:249 },
-      { name:"Electrical Maintenance", price:799 }
-    ]
-  },
-  {
-    id:"plumbing", title:"Plumbing", icon:"🔧", desc:"Quick fixes for leaks & fittings",
-    items:[
-      { name:"Tap Repair", price:249 },
-      { name:"Pipe Leakage", price:399 },
-      { name:"Bathroom Fitting", price:899 },
-      { name:"Water Tank Repair", price:799 }
-    ]
-  },
-  {
-    id:"appliance", title:"Appliance Repair", icon:"🔌", desc:"All major brands supported",
-    items:[
-      { name:"Refrigerator Repair", price:699 },
-      { name:"Washing Machine Repair", price:649 },
-      { name:"Microwave Repair", price:549 },
-      { name:"TV Repair", price:799 }
-    ]
-  },
-  {
-    id:"improve", title:"Home Improvement", icon:"🎨", desc:"Painting, carpentry & more",
-    items:[
-      { name:"Painting", price:1999 },
-      { name:"Carpenter", price:599 },
-      { name:"Furniture Assembly", price:499 },
-      { name:"Interior Maintenance", price:1499 }
-    ]
-  }
-];
 
-/* ---------- STATE ---------- */
-const state = {
-  cart: JSON.parse(localStorage.getItem('voltera_cart') || '[]'),
-  wishlist: JSON.parse(localStorage.getItem('voltera_wish') || '[]'),
-  coupon: null,
-  user: JSON.parse(localStorage.getItem('voltera_user') || 'null'),
-  filter: 'All',
-  sort: 'popular',
-  search: ''
-};
+/* LOAD PRODUCTS */
 
-const COUPONS = {
-  VOLTERA10: { type:'percent', value:10, max:500, label:'10% off up to ₹500' },
-  FLAT200:   { type:'flat',    value:200,           label:'₹200 flat off' },
-  FREESHIP:  { type:'ship',    value:0,             label:'Free delivery' }
-};
+async function loadProducts(){
+  const grid = document.getElementById("productGrid");
 
-/* ---------- HELPERS ---------- */
-const $  = (s, p = document) => p.querySelector(s);
-const $$ = (s, p = document) => [...p.querySelectorAll(s)];
-const money = n => '₹' + Number(n).toLocaleString('en-IN');
-const save = () => {
-  localStorage.setItem('voltera_cart', JSON.stringify(state.cart));
-  localStorage.setItem('voltera_wish', JSON.stringify(state.wishlist));
-};
+  try{
+    const response = await fetch(API_URL + "?action=products");
+    if(!response.ok) throw new Error("Network error");
 
-function toast(msg, type = '') {
-  const el = document.createElement('div');
-  el.className = 'toast ' + type;
-  el.innerHTML = (type === 'ok' ? '✅ ' : type === 'err' ? '⚠️ ' : '') + msg;
-  $('#toastWrap').appendChild(el);
-  setTimeout(() => {
-    el.style.transition = '.3s';
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(12px)';
-    setTimeout(() => el.remove(), 300);
-  }, 2600);
-}
+    const data = await response.json();
 
-/* =========================================================
-   RENDER: MEGA MENU
-   ========================================================= */
-function renderMega() {
-  $('#megaMenu').innerHTML = CATEGORIES.map(c => `
-    <a href="#featured" class="mega-item" data-cat="${c.name}">
-      <span class="mega-icon">${c.icon}</span>
-      <span>${c.name}</span>
-    </a>
-  `).join('');
+    if(!Array.isArray(data)) throw new Error("Invalid product data");
 
-  $$('.mega-item').forEach(item => {
-    item.addEventListener('click', e => {
-      e.preventDefault();
-      state.filter = item.dataset.cat;
-      state.search = '';
-      $('#searchInput').value = '';
-      renderFilterBar();
-      renderProducts();
-      $('#catWrap').classList.remove('open');
-      document.getElementById('featured').scrollIntoView({ behavior:'smooth' });
-    });
-  });
-}
-
-/* =========================================================
-   RENDER: CATEGORY GRID
-   ========================================================= */
-function renderCategories() {
-  $('#catGrid').innerHTML = CATEGORIES.map(c => `
-    <div class="cat-card" data-cat="${c.name}">
-      <div class="ci">${c.icon}</div>
-      <h4>${c.name}</h4>
-      <span>${c.count} products</span>
-    </div>
-  `).join('');
-
-  $$('.cat-card').forEach(card => {
-    card.addEventListener('click', () => {
-      state.filter = card.dataset.cat;
-      state.search = '';
-      $('#searchInput').value = '';
-      renderFilterBar();
-      renderProducts();
-      document.getElementById('featured').scrollIntoView({ behavior:'smooth' });
-    });
-  });
-}
-
-/* =========================================================
-   RENDER: SERVICES
-   ========================================================= */
-function renderServices() {
-  $('#svcGrid').innerHTML = SERVICES.map(s => `
-    <div class="svc-card">
-      <div class="svc-top">
-        <div class="svc-ico">${s.icon}</div>
-        <div>
-          <h3>${s.title}</h3>
-          <p>${s.desc}</p>
-        </div>
-      </div>
-      <ul class="svc-list">
-        ${s.items.map(i => `<li><span>${i.name}</span><span class="pr">${money(i.price)}</span></li>`).join('')}
-      </ul>
-      <div class="svc-foot">
-        <button class="btn btn-primary btn-sm btn-block" data-svc="${s.id}">Book Now</button>
-      </div>
-    </div>
-  `).join('');
-
-  $$('[data-svc]').forEach(btn => {
-    btn.addEventListener('click', () => openBooking(btn.dataset.svc));
-  });
-}
-
-/* =========================================================
-   RENDER: PRODUCT CARD
-   ========================================================= */
-function productCard(p, mini = false) {
-  const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
-  const inWish = state.wishlist.includes(p.id);
-  const grad = GRADS[p.id % GRADS.length];
-
-  return `
-    <article class="pcard" data-id="${p.id}">
-      <div class="pcard-media" style="background:${grad}">
-        <span class="pcard-emoji">${p.icon}</span>
-        <span class="pcard-tag ${p.hot ? 'hot' : ''}">${p.tag}</span>
-        <button class="wish-btn ${inWish ? 'active' : ''}" data-wish="${p.id}" aria-label="Wishlist">
-          ${inWish ? '♥' : '♡'}
-        </button>
-      </div>
-      <div class="pcard-body">
-        <span class="pcard-cat">${p.cat}</span>
-        <h3 class="pcard-name">${p.name}</h3>
-        <div class="pcard-rating">
-          <span class="star">★</span><b>${p.rating}</b><span>(${p.reviews.toLocaleString('en-IN')})</span>
-        </div>
-        <div class="pcard-price">
-          <b>${money(p.price)}</b>
-          <s>${money(p.mrp)}</s>
-          <em>${off}% off</em>
-        </div>
-        ${mini ? '' : `
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <button class="btn btn-primary btn-sm" style="flex:1" data-add="${p.id}">Add to Cart</button>
-          <button class="btn btn-ghost btn-sm" data-view="${p.id}">View</button>
-        </div>`}
-      </div>
-    </article>
-  `;
-}
-
-function bindProductEvents(scope) {
-  $$('[data-add]', scope).forEach(b => b.addEventListener('click', e => {
-    e.stopPropagation();
-    addToCart(+b.dataset.add);
-  }));
-  $$('[data-wish]', scope).forEach(b => b.addEventListener('click', e => {
-    e.stopPropagation();
-    toggleWish(+b.dataset.wish);
-  }));
-  $$('[data-view]', scope).forEach(b => b.addEventListener('click', e => {
-    e.stopPropagation();
-    openProduct(+b.dataset.view);
-  }));
-  $$('.pcard', scope).forEach(c => c.addEventListener('click', () => openProduct(+c.dataset.id)));
-}
-
-/* =========================================================
-   RENDER: TOP DEALS
-   ========================================================= */
-function renderDeals() {
-  const deals = [...PRODUCTS].sort((a, b) => {
-    const da = (a.mrp - a.price) / a.mrp, db = (b.mrp - b.price) / b.mrp;
-    return db - da;
-  }).slice(0, 8);
-
-  $('#dealsRow').innerHTML = deals.map(p => productCard(p, true)).join('');
-  bindProductEvents($('#dealsRow'));
-}
-
-/* =========================================================
-  RENDER: FILTER BAR
-   ========================================================= */
-function renderFilterBar() {
-  const cats = ['All', ...CATEGORIES.map(c => c.name)];
-  $('#filterBar').innerHTML = `
-    ${cats.map(c => `<button class="chip ${state.filter === c ? 'active' : ''}" data-filter="${c}">${c === 'All' ? 'All Products' : c}</button>`).join('')}
-    <select class="sort-select" id="sortSelect">
-      <option value="popular">Sort: Popularity</option>
-      <option value="low">Price: Low to High</option>
-      <option value="high">Price: High to Low</option>
-      <option value="rating">Customer Rating</option>
-      <option value="discount">Discount</option>
-    </select>
-  `;
-
-  $$('[data-filter]').forEach(chip => chip.addEventListener('click', () => {
-    state.filter = chip.dataset.filter;
-    renderFilterBar();
-    renderProducts();
-  }));
-
-  const sel = $('#sortSelect');
-  sel.value = state.sort;
-  sel.addEventListener('change', () => {
-    state.sort = sel.value;
-    renderProducts();
-  });
-}
-
-/* =========================================================
-   RENDER: PRODUCTS
-   ========================================================= */
-function renderProducts() {
-  let list = [...PRODUCTS];
-
-  if (state.filter !== 'All') list = list.filter(p => p.cat === state.filter);
-  if (state.search) {
-    const q = state.search.toLowerCase();
-    list = list.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      p.cat.toLowerCase().includes(q) ||
-      p.brand.toLowerCase().includes(q)
+    products = data.filter(p =>
+      String(p.Status || "Active").toLowerCase() !== "inactive" &&
+      String(p.Status || "Active").toLowerCase() !== "hidden"
     );
-  }
 
-  switch (state.sort) {
-    case 'low':      list.sort((a, b) => a.price - b.price); break;
-    case 'high':     list.sort((a, b) => b.price - a.price); break;
-    case 'rating':   list.sort((a, b) => b.rating - a.rating); break;
-    case 'discount': list.sort((a, b) => ((b.mrp - b.price) / b.mrp) - ((a.mrp - a.price) / a.mrp)); break;
-    default:         list.sort((a, b) => b.reviews - a.reviews);
-  }
-
-  const grid = $('#prodGrid');
-  if (!list.length) {
-    grid.innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1">
-        <div class="em">🔍</div>
-        <h4>No products found</h4>
-        <p>Try a different search term or category.</p>
-      </div>`;
-    return;
-  }
-
-  grid.innerHTML = list.map(p => productCard(p)).join('');
-  bindProductEvents(grid);
-}
-
-/* =========================================================
-   CART LOGIC
-   ========================================================= */
-function addToCart(id) {
-  const p = PRODUCTS.find(x => x.id === id);
-  if (!p) return;
-  const existing = state.cart.find(c => c.id === id);
-  if (existing) existing.qty++;
-  else state.cart.push({ id, qty:1 });
-  save();
-  updateBadges();
-  renderCart();
-  toast(`${p.name.slice(0, 28)}... added to cart`, 'ok');
-}
-
-function changeQty(id, delta) {
-  const item = state.cart.find(c => c.id === id);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
-  save();
-  updateBadges();
-  renderCart();
-}
-
-function removeFromCart(id) {
-  state.cart = state.cart.filter(c => c.id !== id);
-  save();
-  updateBadges();
-  renderCart();
-  toast('Item removed from cart');
-}
-
-function cartTotals() {
-  let subtotal = 0;
-  state.cart.forEach(c => {
-    const p = PRODUCTS.find(x => x.id === c.id);
-    if (p) subtotal += p.price * c.qty;
-  });
-
-  let discount = 0;
-  let delivery = subtotal >= 499 || subtotal === 0 ? 0 : 49;
-
-  if (state.coupon) {
-    const c = COUPONS[state.coupon];
-    if (c) {
-      if (c.type === 'percent') discount = Math.min(Math.round(subtotal * c.value / 100), c.max);
-      else if (c.type === 'flat') discount = Math.min(c.value, subtotal);
-      else if (c.type === 'ship') delivery = 0;
-    }
-  }
-
-  const total = Math.max(0, subtotal - discount + delivery);
-  return { subtotal, discount, delivery, total };
-}
-
-function renderCart() {
-  const body = $('#cartBody');
-  const foot = $('#cartFoot');
-
-  if (!state.cart.length) {
-    body.innerHTML = `
-      <div class="empty-state">
-        <div class="em">🛒</div>
-        <h4>Your cart is empty</h4>
-        <p>Add products to start shopping.</p>
-      </div>`;
-    foot.style.display = 'none';
-    $('#cartCountLabel').textContent = '';
-    return;
-  }
-
-  body.innerHTML = state.cart.map(c => {
-    const p = PRODUCTS.find(x => x.id === c.id);
-    if (!p) return '';
-    return `
-      <div class="cart-item">
-        <div class="cart-thumb" style="background:${GRADS[p.id % GRADS.length]}">${p.icon}</div>
-        <div class="cart-info">
-          <h5>${p.name}</h5>
-          <div class="cprice">${money(p.price * c.qty)}</div>
-          <div class="qty">
-            <button data-minus="${p.id}">−</button>
-            <span>${c.qty}</span>
-            <button data-plus="${p.id}">+</button>
-            <button class="remove-item" data-remove="${p.id}">Remove</button>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-
-  $$('[data-minus]', body).forEach(b => b.addEventListener('click', () => changeQty(+b.dataset.minus, -1)));
-  $$('[data-plus]',  body).forEach(b => b.addEventListener('click', () => changeQty(+b.dataset.plus, 1)));
-  $$('[data-remove]', body).forEach(b => b.addEventListener('click', () => removeFromCart(+b.dataset.remove)));
-
-  const t = cartTotals();
-  $('#sumSubtotal').textContent = money(t.subtotal);
-  $('#sumDiscount').textContent = '−' + money(t.discount);
-  $('#sumDelivery').textContent = t.delivery === 0 ? 'FREE' : money(t.delivery);
-  $('#sumDelivery').className = t.delivery === 0 ? 'free' : '';
-  $('#sumTotal').textContent = money(t.total);
-
-  const count = state.cart.reduce((s, c) => s + c.qty, 0);
-  $('#cartCountLabel').textContent = `(${count} item${count > 1 ? 's' : ''})`;
-  foot.style.display = 'block';
-}
-
-/* =========================================================
-   WISHLIST LOGIC
-   ========================================================= */
-function toggleWish(id) {
-  const i = state.wishlist.indexOf(id);
-  const p = PRODUCTS.find(x => x.id === id);
-  if (i > -1) {
-    state.wishlist.splice(i, 1);
-    toast('Removed from wishlist');
-  } else {
-    state.wishlist.push(id);
-    toast(`${p.name.slice(0, 26)}... added to wishlist`, 'ok');
-  }
-  save();
-  updateBadges();
-  renderProducts();
-  renderDeals();
-  renderWishlist();
-}
-
-function renderWishlist() {
-  const body = $('#wishBody');
-  if (!state.wishlist.length) {
-    body.innerHTML = `
-      <div class="empty-state">
-        <div class="em">❤️</div>
-        <h4>Your wishlist is empty</h4>
-        <p>Save products you love to buy later.</p>
-      </div>`;
-    return;
-  }
-
-  body.innerHTML = state.wishlist.map(id => {
-    const p = PRODUCTS.find(x => x.id === id);
-    if (!p) return '';
-    return `
-      <div class="cart-item">
-        <div class="cart-thumb" style="background:${GRADS[p.id % GRADS.length]}">${p.icon}</div>
-        <div class="cart-info">
-          <h5>${p.name}</h5>
-          <div class="cprice">${money(p.price)}</div>
-          <div style="display:flex;gap:8px;margin-top:8px">
-            <button class="btn btn-primary btn-sm" data-wadd="${p.id}">Add to Cart</button>
-            <button class="btn btn-ghost btn-sm" data-wrem="${p.id}">Remove</button>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-
-  $$('[data-wadd]', body).forEach(b => b.addEventListener('click', () => addToCart(+b.dataset.wadd)));
-  $$('[data-wrem]', body).forEach(b => b.addEventListener('click', () => toggleWish(+b.dataset.wrem)));
-}
-
-/* =========================================================
-   BADGES
-   ========================================================= */
-function updateBadges() {
-  const cartCount = state.cart.reduce((s, c) => s + c.qty, 0);
-  $('#cartBadge').textContent = cartCount;
-  $('#cartBadge').style.display = cartCount ? 'grid' : 'none';
-  $('#wishBadge').textContent = state.wishlist.length;
-  $('#wishBadge').style.display = state.wishlist.length ? 'grid' : 'none';
-}
-
-/* =========================================================
-   DRAWER CONTROLS
-   ========================================================= */
-function openDrawer(el) {
-  el.classList.add('show');
-  $('#overlay').classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closeAll() {
-  $$('.drawer').forEach(d => d.classList.remove('show'));
-  $$('.modal').forEach(m => m.classList.remove('show'));
-  $('#overlay').classList.remove('show');
-  document.body.style.overflow = '';
-}
-
-/* =========================================================
-  PRODUCT DETAIL MODAL
-   ========================================================= */
-function openProduct(id) {
-  const p = PRODUCTS.find(x => x.id === id);
-  if (!p) return;
-  const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
-
-  $('#pmTitle').textContent = p.name;
-  $('#pmBody').innerHTML = `
-    <div style="border-radius:16px;height:210px;display:grid;place-items:center;font-size:82px;background:${GRADS[p.id % GRADS.length]};margin-bottom:20px">
-      ${p.icon}
-    </div>
-    <span class="pcard-cat">${p.cat} · ${p.brand}</span>
-    <h3 style="font-size:18px;font-weight:700;margin:8px 0 12px;line-height:1.4">${p.name}</h3>
-    <div class="pcard-rating" style="margin-bottom:14px">
-      <span class="star">★</span><b>${p.rating}</b>
-      <span>(${p.reviews.toLocaleString('en-IN')} reviews)</span>
-    </div>
-    <div class="pcard-price" style="margin-bottom:18px">
-      <b style="font-size:26px">${money(p.price)}</b>
-      <s>${money(p.mrp)}</s>
-      <em>${off}% off</em>
-    </div>
-    <p style="font-size:13.5px;color:#64748b;line-height:1.7;margin-bottom:20px">
-      Premium quality product from ${p.brand}. Includes manufacturer warranty,
-      free delivery on orders above ₹499 and 7-day easy returns.
-    </p>
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-primary" style="flex:1" id="pmAdd">Add to Cart</button>
-      <button class="btn btn-ghost" id="pmBuy">Buy Now</button>
-    </div>
-  `;
-
-  $('#pmAdd').addEventListener('click', () => { addToCart(p.id); closeAll(); });
-  $('#pmBuy').addEventListener('click', () => {
-    addToCart(p.id);
-    closeAll();
-    openDrawer($('#cartDrawer'));
-  });
-
-  $('#productModal').classList.add('show');
-  $('#overlay').classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-
-/* =========================================================
-   SERVICE BOOKING
-   ========================================================= */
-let selectedSlot = null;
-
-function openBooking(svcId) {
-  const svc = SERVICES.find(s => s.id === svcId) || SERVICES[0];
-  const select = $('#bookService');
-
-  select.innerHTML = SERVICES.map(s =>
-    `<optgroup label="${s.title}">` +
-      s.items.map(i => `<option value="${s.id}|${i.name}|${i.price}">${i.name} — ${money(i.price)}</option>`).join('') +
-    `</optgroup>`
-  ).join('');
-
-  const first = svc.items[0];
-  select.value = `${svc.id}|${first.name}|${first.price}`;
-
-  const today = new Date().toISOString().split('T')[0];
-  const dateInput = $('#bookDate');
-  dateInput.min = today;
-  dateInput.value = today;
-
-  selectedSlot = null;
-  $$('.slot').forEach(s => s.classList.remove('active'));
-  $('#slotErr').style.display = 'none';
-
-  updateCharges();
-  $('#bookingTitle').textContent = `Book ${svc.title}`;
-  $('#bookingModal').classList.add('show');
-  $('#overlay').classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-
-function updateCharges() {
-  const val = $('#bookService').value;
-  if (!val) return;
-  const price = +val.split('|')[2];
-  const visit = 49;
-  $('#chgService').textContent = money(price);
-  $('#chgVisit').textContent = money(visit);
-  $('#chgTotal').textContent = money(price + visit);
-}
-
-/* =========================================================
-   VALIDATION HELPERS
-   ========================================================= */
-function setError(field, on) {
-  field.closest('.field').classList.toggle('invalid', on);
-}
-const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const phoneRe = /^[6-9]\d{9}$/;
-
-/* =========================================================
-   INITIALISE
-   ========================================================= */
-document.addEventListener('DOMContentLoaded', () => {
-
-  renderMega();
-  renderCategories();
-  renderServices();
-  renderDeals();
-  renderFilterBar();
-  renderProducts();
-  renderCart();
-  renderWishlist();
-  updateBadges();
-
-  /* ---- User greeting ---- */
-  function applyUser() {
-    if (state.user) {
-      $('#loginLabel').textContent = state.user.name.split(' ')[0];
-      $('#loginBtn').title = state.user.email;
-    } else {
-      $('#loginLabel').textContent = 'Login';
-    }
-  }
-  applyUser();
-
-  /* ---- All Categories dropdown ---- */
-  $('#catBtn').addEventListener('click', e => {
-    e.stopPropagation();
-    $('#catWrap').classList.toggle('open');
-  });
-  document.addEventListener('click', e => {
-    if (!e.target.closest('#catWrap')) $('#catWrap').classList.remove('open');
-  });
-
-  /* ---- Search ---- */
-  $('#searchForm').addEventListener('submit', e => {
-    e.preventDefault();
-    state.search = $('#searchInput').value.trim();
-    state.filter = 'All';
-    renderFilterBar();
+    createCategoryOptions();
     renderProducts();
-    document.getElementById('featured').scrollIntoView({ behavior:'smooth' });
-    if (state.search) toast(`Searching for "${state.search}"`);
+
+  }catch(error){
+    grid.innerHTML =
+      '<div class="empty">Products load nahi ho paaye. Backend URL aur deployment check karein.</div>';
+    console.error(error);
+  }
+}
+
+
+/* CATEGORY OPTIONS */
+
+function createCategoryOptions(){
+  const select = document.getElementById("categoryFilter");
+  const categories = [...new Set(
+    products.map(p => String(p.Category || "").trim()).filter(Boolean)
+  )];
+
+  select.innerHTML = '<option value="All">All Categories</option>';
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    select.appendChild(option);
+  });
+}
+
+
+/* FILTER CATEGORY */
+
+function filterCategory(category){
+  document.getElementById("categoryFilter").value =
+    [...document.getElementById("categoryFilter").options]
+    .some(o => o.value === category) ? category : "All";
+
+  renderProducts();
+
+  document.getElementById("products").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+
+/* RENDER PRODUCTS */
+
+function renderProducts(){
+  const grid = document.getElementById("productGrid");
+
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const category = document.getElementById("categoryFilter").value;
+
+  const filtered = products.filter(p => {
+    const name = String(p.Name || "").toLowerCase();
+    const description = String(p.Description || "").toLowerCase();
+    const matchSearch = name.includes(search) || description.includes(search);
+    const matchCategory = category === "All" || p.Category === category;
+
+    return matchSearch && matchCategory;
   });
 
-  $('#searchInput').addEventListener('input', e => {
-    if (e.target.value === '') {
-      state.search = '';
-      renderProducts();
-    }
-  });
+  if(filtered.length === 0){
+    grid.innerHTML = '<div class="empty">No products available.</div>';
+    return;
+  }
 
-  /* ---- Drawer buttons ---- */
-  $('#cartBtn').addEventListener('click', () => { renderCart(); openDrawer($('#cartDrawer')); });
-  $('#wishlistBtn').addEventListener('click', () => { renderWishlist(); openDrawer($('#wishDrawer')); });
-  $('#closeCart').addEventListener('click', closeAll);
-  $('#closeWish').addEventListener('click', closeAll);
-  $('#overlay').addEventListener('click', closeAll);
+  grid.innerHTML = "";
 
-  /* ---- Coupon ---- */
-  $('#applyCoupon').addEventListener('click', () => {
-    const code = $('#couponInput').value.trim().toUpperCase();
-    if (!code) return toast('Enter a coupon code', 'err');
-    if (COUPONS[code]) {
-      state.coupon = code;
-      renderCart();
-      toast(`Coupon ${code} applied — ${COUPONS[code].label}`, 'ok');
-    } else {
-      state.coupon = null;
-      renderCart();
-      toast('Invalid coupon code', 'err');
-    }
-  });
+  filtered.forEach(p => {
+    const price = Number(p.Price) || 0;
+    const oldPrice = Number(p.OldPrice) || 0;
+    const stock = p.Stock;
+    const outOfStock = stock !== "" &&
+      stock !== null &&
+      Number(stock) <= 0;
 
-  /* ---- Checkout ---- */
-  $('#checkoutBtn').addEventListener('click', () => {
-    if (!state.cart.length) return toast('Your cart is empty', 'err');
-    if (!state.user) {
-      closeAll();
-      $('#loginModal').classList.add('show');
-      $('#overlay').classList.add('show');
-      return toast('Please login to continue', 'err');
-    }
-    const t = cartTotals();
-    const orderId = 'VOL' + Date.now().toString().slice(-8);
-    const orders = JSON.parse(localStorage.getItem('voltera_orders') || '[]');
-    orders.push({
-      id: orderId,
-      items: state.cart.map(c => ({ ...c, name: PRODUCTS.find(p => p.id === c.id)?.name })),
-      total: t.total,
-      date: new Date().toISOString(),
-      status: 'Confirmed'
-    });
-    localStorage.setItem('voltera_orders', JSON.stringify(orders));
+    const card = document.createElement("div");
+    card.className = "product";
 
-    state.cart = [];
-    state.coupon = null;
-    save();
-    updateBadges();
-    renderCart();
-    closeAll();
-    toast(`Order ${orderId} placed successfully!`, 'ok');
-  });
-
-  /* ---- Login modal ---- */
-  $('#loginBtn').addEventListener('click', () => {
-    $('#loginModal').classList.add('show');
-    $('#overlay').classList.add('show');
-    document.body.style.overflow = 'hidden';
-  });
-
-  $$('[data-close]').forEach(b => b.addEventListener('click', () => {
-    $('#' + b.dataset.close).classList.remove('show');
-    $('#overlay').classList.remove('show');
-    document.body.style.overflow = '';
-  }));
-
-  /* ---- Tabs ---- */
-  $$('.tab').forEach(tab => tab.addEventListener('click', () => {
-    $$('.tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    const isLogin = tab.dataset.tab === 'login';
-    $('#loginForm').style.display = isLogin ? 'block' : 'none';
-    $('#signupForm').style.display = isLogin ? 'none' : 'block';
-  }));
-
-  /* ---- Login submit ---- */
-  $('#loginForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const email = $('#loginEmail');
-    const pass = $('#loginPass');
-    let ok = true;
-
-    if (!emailRe.test(email.value.trim())) { setError(email, true); ok = false; } else setError(email, false);
-    if (pass.value.length < 6) { setError(pass, true); ok = false; } else setError(pass, false);
-
-    if (!ok) return toast('Please fix the errors above', 'err');
-
-    state.user = { name: email.value.split('@')[0], email: email.value.trim(), role: 'customer' };
-    localStorage.setItem('voltera_user', JSON.stringify(state.user));
-    applyUser();
-    closeAll();
-    toast('Welcome back to VOLTERA!', 'ok');
-  });
-
-  /* ---- Signup submit ---- */
-  $('#signupForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = $('#signupName'), email = $('#signupEmail');
-    const phone = $('#signupPhone'), pass = $('#signupPass');
-    let ok = true;
-
-    if (name.value.trim().length < 2) { setError(name, true); ok = false; } else setError(name, false);
-    if (!emailRe.test(email.value.trim())) { setError(email, true); ok = false; } else setError(email, false);
-    if (!phoneRe.test(phone.value.trim())) { setError(phone, true); ok = false; } else setError(phone, false);
-    if (pass.value.length < 6) { setError(pass, true); ok = false; } else setError(pass, false);
-
-    if (!ok) return toast('Please fix the errors above', 'err');
-
-    state.user = {
-      name: name.value.trim(),
-      email: email.value.trim(),
-      phone: phone.value.trim(),
-      role: $('#signupRole').value
+    const img = document.createElement("img");
+    img.src = p.Image || "";
+    img.alt = p.Name || "Product";
+    img.loading = "lazy";
+    img.onerror = function(){
+      this.style.display = "none";
+      this.parentElement.textContent = "📦";
     };
-    localStorage.setItem('voltera_user', JSON.stringify(state.user));
-    applyUser();
-    closeAll();
-    toast(`Account created as ${state.user.role}!`, 'ok');
-  });
 
-  /* ---- Booking modal ---- */
-  $('#bookService').addEventListener('change', updateCharges);
+    const imageBox = document.createElement("div");
+    imageBox.className = "product-img";
+    imageBox.appendChild(img);
 
-  $$('.slot').forEach(slot => slot.addEventListener('click', () => {
-    $$('.slot').forEach(s => s.classList.remove('active'));
-    slot.classList.add('active');
-    selectedSlot = slot.dataset.slot;
-    $('#slotErr').style.display = 'none';
-  }));
-
-  $('#bookingForm').addEventListener('submit', e => {
-    e.preventDefault();
-    let ok = true;
-
-    const svcVal = $('#bookService').value;
-    if (!svcVal) { setError($('#bookService'), true); ok = false; } else setError($('#bookService'), false);
-
-    const dateVal = $('#bookDate').value;
-    if (!dateVal) { setError($('#bookDate'), true); ok = false; } else setError($('#bookDate'), false);
-
-    if (!selectedSlot) { $('#slotErr').style.display = 'block'; ok = false; }
-
-    const addr = $('#bookAddress');
-    if (addr.value.trim().length < 10) { setError(addr, true); ok = false; } else setError(addr, false);
-
-    if (!ok) return toast('Please complete all required fields', 'err');
-
-    const [svcId, svcName, svcPrice] = svcVal.split('|');
-    const bookings = JSON.parse(localStorage.getItem('voltera_bookings') || '[]');
-    const bookingId = 'SRV' + Date.now().toString().slice(-7);
-
-    bookings.push({
-      id: bookingId,
-      serviceId: svcId,
-      service: svcName,
-      price: +svcPrice + 49,
-      date: dateVal,
-      slot: selectedSlot,
-      address: addr.value.trim(),
-      payment: $('#bookPayment').value,
-      status: 'Confirmed',
-      createdAt: new Date().toISOString()
-    });
-    localStorage.setItem('voltera_bookings', JSON.stringify(bookings));
-
-    closeAll();
-    $('#bookingForm').reset();
-    selectedSlot = null;
-    $$('.slot').forEach(s => s.classList.remove('active'));
-    toast(`Booking ${bookingId} confirmed for ${svcName}!`, 'ok');
-  });
-
-  /* ---- Offer cards ---- */
-  $$('[data-offer]').forEach(btn => btn.addEventListener('click', () => {
-    const type = btn.dataset.offer;
-    if (type === 'services') {
-      document.getElementById('services').scrollIntoView({ behavior:'smooth' });
-    } else if (type === 'electronics') {
-      state.filter = 'Electronics';
-      renderFilterBar();
-      renderProducts();
-      document.getElementById('featured').scrollIntoView({ behavior:'smooth' });
-    } else {
-      state.filter = 'All';
-      state.search = '';
-      renderFilterBar();
-      renderProducts();
-      document.getElementById('featured').scrollIntoView({ behavior:'smooth' });
-      toast('Use coupon VOLTERA10 for 10% off', 'ok');
+    if(p.Offer){
+      const tag = document.createElement("span");
+      tag.className = "offer-tag";
+      tag.textContent = p.Offer;
+      imageBox.appendChild(tag);
     }
-  }));
 
-  /* ---- Newsletter ---- */
-  $('#newsForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const email = $('#newsEmail');
-    if (!emailRe.test(email.value.trim())) return toast('Enter a valid email address', 'err');
-    email.value = '';
-    toast('Subscribed! Watch your inbox for offers.', 'ok');
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const title = document.createElement("h3");
+    title.textContent = p.Name || "Product";
+
+    const desc = document.createElement("p");
+    desc.textContent = p.Description || "";
+
+    const priceBox = document.createElement("div");
+    priceBox.innerHTML =
+      '<span class="price">₹' + price.toLocaleString("en-IN") +
+      '</span>' +
+      (oldPrice > price ?
+      '<span class="old-price">₹' + oldPrice.toLocaleString("en-IN") +
+      '</span>' : '');
+
+    const stockText = document.createElement("div");
+    stockText.className = "stock";
+    stockText.textContent = outOfStock ? "Out of Stock" : "Available";
+
+    const button = document.createElement("button");
+    button.className = "add-btn";
+    button.textContent = outOfStock ? "Out of Stock" : "Add to Cart";
+    button.disabled = outOfStock;
+
+    if(outOfStock) button.style.opacity = ".5";
+
+    button.onclick = () => addToCart(p);
+
+    info.append(title, desc, priceBox, stockText, button);
+    card.append(imageBox, info);
+    grid.appendChild(card);
   });
+}
 
-  /* ---- Nav active state on scroll ---- */
-  const navLinks = $$('.nav-link');
-  navLinks.forEach(l => l.addEventListener('click', () => {
-    navLinks.forEach(x => x.classList.remove('active'));
-    l.classList.add('active');
-  }));
 
-  /* ---- Escape closes everything ---- */
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeAll();
+/* CART */
+
+function addToCart(product){
+  const id = String(product.ID || product.Name);
+  const existing = cart.find(item => item.id === id);
+
+  if(existing){
+    existing.quantity++;
+  }else{
+    cart.push({
+      id:id,
+      name:product.Name,
+      price:Number(product.Price) || 0,
+      quantity:1
+    });
+  }
+
+  updateCart();
+  alert("Product added to cart!");
+}
+
+function updateCart(){
+  const count = cart.reduce((sum,item) => sum + item.quantity,0);
+  document.getElementById("cartCount").textContent = count;
+
+  const total = cart.reduce((sum,item) =>
+    sum + item.price * item.quantity,0);
+
+  document.getElementById("cartTotal").textContent =
+    "Total: ₹" + total.toLocaleString("en-IN");
+
+  const box = document.getElementById("cartItems");
+  box.innerHTML = "";
+
+  if(cart.length === 0){
+    box.innerHTML = '<div class="empty">Your cart is empty.</div>';
+    return;
+  }
+
+  cart.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const details = document.createElement("span");
+    details.textContent =
+      item.name + " × " + item.quantity +
+      " — ₹" + (item.price * item.quantity).toLocaleString("en-IN");
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.onclick = () => removeFromCart(item.id);
+
+    row.append(details,remove);
+    box.appendChild(row);
   });
+}
+
+function removeFromCart(id){
+  cart = cart.filter(item => item.id !== id);
+  updateCart();
+}
+
+function openCart(){
+  updateCart();
+  showModal("cartModal");
+}
+
+function openCheckout(){
+  if(cart.length === 0){
+    alert("Please add a product first.");
+    return;
+  }
+
+  closeModal("cartModal");
+  showModal("checkoutModal");
+}
+
+
+/* ORDER SUBMISSION */
+
+document.getElementById("orderForm").addEventListener("submit",
+async function(e){
+
+  e.preventDefault();
+
+  if(cart.length === 0){
+    alert("Your cart is empty.");
+    return;
+  }
+
+  const form = new FormData(this);
+  const total = cart.reduce((sum,item) =>
+    sum + item.price * item.quantity,0);
+
+  const orderData = {
+    action:"order",
+    name:form.get("name"),
+    phone:form.get("phone"),
+    address:form.get("address"),
+    product:cart.map(item =>
+      item.name + " x " + item.quantity
+    ).join(", "),
+    quantity:cart.reduce((sum,item) => sum + item.quantity,0),
+    amount:total
+  };
+
+  const button = this.querySelector("button");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+try {
+    await sendToBackend(orderData);
+
+    document.getElementById("orderMessage").textContent =
+        "Order request submitted. Please contact customer support if confirmation is needed.";
+
+    this.reset();
+    cart = [];
+    updateCart();
+
+} catch(error) {
+
+    document.getElementById("orderMessage").textContent =
+        "Submission could not be confirmed. Please try again.";
+
+    console.error(error);
+
+} finally {
+
+    button.disabled = false;
+    button.textContent = "Place Order";
+}
 });
+
+/* SERVICE BOOKING */
+
+function openBooking(service){
+    document.getElementById("serviceName").value = service;
+    showModal("bookingModal");
+}
+
+document.getElementById("bookingForm").addEventListener("submit",
+async function(e){
+
+    e.preventDefault();
+
+    const form = new FormData(this);
+
+    const bookingData = {
+        action: "booking",
+        name: form.get("name"),
+        phone: form.get("phone"),
+        address: form.get("address"),
+        service: form.get("service"),
+        message: form.get("message")
+    };
+
+    const button = this.querySelector("button");
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        await sendToBackend(bookingData);
+
+        document.getElementById("bookingMessage").textContent =
+            "Booking request submitted. Thank you!";
+
+        this.reset();
+
+    } catch(error) {
+
+        document.getElementById("bookingMessage").textContent =
+            "Booking submission could not be confirmed. Please try again.";
+
+        console.error(error);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Submit Booking";
+    }
+});
+
+/* SEND DATA TO GOOGLE SHEETS */
+
+async function sendToBackend(data){
+
+    const response = await fetch(API_URL,{
+        method: "POST",
+        mode: "no-cors",
+        body: new URLSearchParams({
+            payload: JSON.stringify(data)
+        })
+    });
+
+    // no-cors response is opaque. This only
+    // confirms that the browser dispatched the request,
+    // not that Google Sheets successfully saved it.
+
+    return true;
+}
+
+/* MODALS */
+
+function showModal(id){
+    document.getElementById(id).style.display =
+        "flex";
+}
+
+function closeModal(id){
+    document.getElementById(id).style.display =
+        "none";
+}
+
+document.querySelectorAll(".modal").forEach(modal => {
+
+    modal.addEventListener("click",function(e){
+
+        if(e.target === modal){
+            this.style.display = "none";
+        }
+
+    });
+
+});
+
+/* INITIALIZE */
+
+updateCart();
+loadProducts();
+
 </script>
+
 </body>
 </html>
