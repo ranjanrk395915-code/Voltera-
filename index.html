@@ -1412,22 +1412,16 @@ document.querySelectorAll(".bottom-nav button").forEach(button=>{
 
 
 </script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbykU3ojrKWnw9aqymE3maprNZhOhpGByBDrhPmyek_N91ZhJf6rpojB6PfGuctOYQtxhQ/exec";
-  async function loadProducts() {
-  try {
-    const response = await fetch(API_URL + "?action=Products");
-    const result = await response.json();
 
-    if (result.success) {
-      console.log("Google Sheet Products:", result.data);
-    }
-  } catch (error) {
-    console.error("Product Loading Error:", error);
-  }
+<script>
+const API_URL = "तुम्हारा Apps Script URL";
+
+async function loadProducts() {
+  // तुम्हारा मौजूदा कोड
 }
 
 loadProducts();
-  
+</script>
 
 </body>
 </html>
