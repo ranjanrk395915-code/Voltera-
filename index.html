@@ -1431,9 +1431,28 @@ function loadProducts() {
 
         if (response.success) {
 
-            window.volteraProducts = response.data.Products || [];
+    const sheetProducts = response.data.Products || [];
 
-            console.log("Products Loaded:", window.volteraProducts);
+    const updatedProducts = sheetProducts
+    .filter(p => String(p.Status).toLowerCase() === "active")
+    .map(p => ({
+        id: p.Product_ID,
+        name: p.Product_Name,
+        category: p.Category,
+        brand: p.Brand,
+        price: Number(p.Price) || 0,
+        oldPrice: Number(p.Old_Price) || 0,
+        image: p.Image_URL,
+        description: p.Description,
+        stock: p.Stock,
+        warranty: p.Warranty
+    }));
+
+    products.splice(0, products.length, ...updatedProducts);
+
+    displayProducts(products);
+
+    console.log("VOLTERA PRODUCTS UPDATED:", products);
 
         } else {
 
