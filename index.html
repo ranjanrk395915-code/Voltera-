@@ -1414,13 +1414,58 @@ document.querySelectorAll(".bottom-nav button").forEach(button=>{
 </script>
 
 <script>
-const API_URL = "तुम्हारा Apps Script URL";
 
-async function loadProducts() {
-  // तुम्हारा मौजूदा कोड
+const API_URL = "https://script.google.com/macros/s/AKfycbykU3ojrKWnw9aqymE3maprNZhOhpGByBDrhPmyek_N91ZhJf6rpojB6PfGuctOYQtxhQ/exec";
+
+/* GOOGLE SHEET PRODUCT LOADING */
+
+function loadProducts() {
+
+    const script = document.createElement("script");
+
+    const callbackName = "volteraProductsCallback";
+
+    window[callbackName] = function(response) {
+
+        console.log("VOLTERA GOOGLE SHEET DATA:", response);
+
+        if (response.success) {
+
+            window.volteraProducts = response.data.Products || [];
+
+            console.log("Products Loaded:", window.volteraProducts);
+
+        } else {
+
+            console.error("Google Sheet Error:", response.message);
+
+        }
+
+        delete window[callbackName];
+
+        script.remove();
+
+    };
+
+    script.src = API_URL +
+        "?action=all&callback=" + callbackName;
+
+    script.onerror = function() {
+
+        console.error("Google Sheet Connection Failed");
+
+        script.remove();
+
+    };
+
+    document.body.appendChild(script);
+
 }
 
+/* LOAD DATA */
+
 loadProducts();
+
 </script>
 
 </body>
