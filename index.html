@@ -8,676 +8,523 @@
 
 <style>
 *{
- margin:0;
- padding:0;
- box-sizing:border-box;
- font-family:Arial,sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 :root{
- --navy:#061d50;
- --blue:#0754bd;
- --yellow:#ffd500;
- --white:#fff;
- --light:#f3f7ff;
+  --red:#ed001c;
+  --blue:#0879d9;
+  --dark:#172033;
+  --bg:#f4f6fc;
+  --white:#ffffff;
 }
 
 body{
- background:#f4f7fc;
- color:#10234c;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
 }
 
 button{
- cursor:pointer;
- border:none;
+  cursor:pointer;
+  border:none;
+  font-family:inherit;
 }
 
-/* TOP BAR */
-
-.topbar{
- background:#041943;
- color:white;
- padding:10px 3%;
- display:flex;
- justify-content:space-between;
- font-size:13px;
- flex-wrap:wrap;
- gap:10px;
+header{
+  background:var(--red);
+  color:white;
+  padding:15px 3%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 
-.topbar a{
- color:white;
- text-decoration:none;
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:180px;
 }
 
-<header>
-
-<div class="logo">
-⚡ VOLTERA
-<small>Home Appliances & Electrical Services</small>
-</div>
-
-<div class="header-right">
-<input class="search" id="search" placeholder="Search products...">
-<button class="cart" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
-</div>
-
-<nav>
-<a href="#home" class="navbtn">Home</a>
-<a href="#appliances">Products</a>
-<a href="#services">Services</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
-</nav>
-
-</header>
-
-.hero{
- min-height:370px;
- background:linear-gradient(100deg,#041943,#0754bd);
- color:white;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:45px 3%;
- overflow:hidden;
- position:relative;
+.logo-icon{
+  font-size:43px;
 }
 
-.hero:after{
- content:"";
- position:absolute;
- width:400px;
- height:500px;
- border:12px solid #ffd500;
- border-radius:50%;
- right:27%;
- top:-90px;
- opacity:.9;
+.logo h1{
+  font-size:30px;
+  font-weight:900;
 }
 
-.hero-content{
- max-width:520px;
- z-index:2;
+.logo p{
+  font-size:11px;
+  margin-top:3px;
 }
 
-.hero h1{
- font-size:48px;
- line-height:1.12;
- margin-bottom:12px;
+.search-box{
+  flex:1;
+  max-width:550px;
+  display:flex;
+  background:white;
+  border-radius:35px;
+  padding:5px 15px;
+  align-items:center;
 }
 
-.hero h1 span{
- color:#ffd500;
+.search-box input{
+  width:100%;
+  border:none;
+  outline:none;
+  padding:12px;
+  font-size:15px;
 }
 
-.hero p{
- font-size:21px;
- line-height:1.5;
- margin-bottom:25px;
+.cart-button{
+  color:white;
+  background:transparent;
+  font-size:30px;
+  position:relative;
 }
 
-.hero-buttons{
- display:flex;
- gap:15px;
- flex-wrap:wrap;
+.cart-count{
+  position:absolute;
+  top:-5px;
+  right:-9px;
+  background:white;
+  color:var(--red);
+  border-radius:50%;
+  font-size:12px;
+  padding:4px 7px;
 }
 
-.btn-yellow{
- background:#ffd500;
- color:#061d50;
- padding:15px 24px;
- border-radius:30px;
- font-weight:bold;
- font-size:15px;
+section{
+  padding:20px 2%;
+  border-bottom:1px solid #e0e5f1;
 }
 
-.btn-outline{
- border:2px solid white;
- background:transparent;
- color:white;
- padding:13px 22px;
- border-radius:30px;
- font-weight:bold;
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
 }
 
-.hero-image{
- width:43%;
- min-height:260px;
- display:flex;
- align-items:center;
- justify-content:center;
- z-index:2;
+.section-heading h2{
+  font-size:27px;
 }
 
-.hero-image img{
- width:100%;
- max-height:330px;
- object-fit:contain;
- border-radius:15px;
+.view-all{
+  background:var(--red);
+  color:white;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:bold;
 }
 
-.trust{
- margin-top:30px;
- display:flex;
- gap:25px;
- flex-wrap:wrap;
- font-size:13px;
+/* CATEGORY GRID */
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
 }
 
-/* SECTION TITLE */
-
-.section{
- padding:30px 3%;
+.category-card{
+  background:white;
+  border:1px solid #e0e7fa;
+  border-radius:15px;
+  overflow:hidden;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,.05);
+  transition:.2s;
 }
 
-.section-title{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:18px;
- margin-bottom:25px;
- text-align:center;
+.category-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 5px 15px rgba(0,0,0,.12);
 }
 
-.section-title h2{
- font-size:30px;
- color:#092b65;
+.category-card img{
+  width:100%;
+  height:125px;
+  object-fit:contain;
+  padding:8px;
 }
 
-.section-title span{
- width:75px;
- height:2px;
- background:#0754bd;
+.category-card h3{
+  font-size:17px;
+  padding:8px 3px 13px;
 }
 
-/* CATEGORY */
+/* PRODUCT SECTION */
 
-.categories{
- display:grid;
- grid-template-columns:repeat(8,1fr);
- gap:12px;
-}
-
-.category{
- background:white;
- border-radius:15px;
- padding:12px 7px;
- text-align:center;
- box-shadow:0 2px 10px #0001;
- cursor:pointer;
- border:1px solid #e7edf7;
- transition:.2s;
-}
-
-.category:hover{
- transform:translateY(-5px);
- box-shadow:0 5px 15px #0002;
-}
-
-.category img{
- width:100%;
- height:100px;
- object-fit:contain;
-}
-
-.category h4{
- font-size:13px;
- margin-top:10px;
- color:#10234c;
-}
-
-/* SERVICES */
-
-.services-section{
- background:#eef4ff;
- padding:35px 3%;
-}
-
-.services-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:20px;
-}
-
-.service-card{
- background:white;
- border-radius:15px;
- overflow:hidden;
- box-shadow:0 3px 12px #0001;
- transition:.2s;
- border:1px solid #e4eaf5;
-}
-
-.service-card:hover{
- transform:translateY(-5px);
-}
-
-.service-card img{
- width:100%;
- height:185px;
- object-fit:cover;
- background:#e8effa;
-}
-
-.service-info{
- padding:18px;
-}
-
-.service-info h3{
- color:#092b65;
- font-size:19px;
- margin-bottom:10px;
-}
-
-.service-info p{
- font-size:14px;
- color:#68758b;
- line-height:1.6;
- min-height:45px;
-}
-
-.service-price{
- font-size:19px;
- font-weight:bold;
- color:#0754bd;
- margin:14px 0;
-}
-
-.book-btn{
- width:100%;
- background:#0754bd;
- color:white;
- padding:13px;
- border-radius:8px;
- font-weight:bold;
-}
-
-.book-btn:hover{
- background:#041943;
-}
-
-/* PRODUCTS */
-
-.products-grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:18px;
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
 }
 
 .product-card{
- background:white;
- padding:15px;
- border-radius:12px;
- box-shadow:0 2px 10px #0001;
+  background:white;
+  border-radius:14px;
+  padding:12px;
+  border:1px solid #e1e6f2;
+  box-shadow:0 3px 10px rgba(0,0,0,.05);
 }
 
 .product-card img{
- width:100%;
- height:170px;
- object-fit:contain;
+  width:100%;
+  height:170px;
+  object-fit:contain;
 }
 
 .product-card h3{
- font-size:16px;
- margin:10px 0;
+  font-size:16px;
+  margin:8px 0;
 }
 
-.product-card p{
- color:#0754bd;
- font-weight:bold;
- margin:10px 0;
+.price{
+  color:var(--red);
+  font-size:19px;
+  font-weight:bold;
+  margin:8px 0;
 }
 
-.product-card button{
- width:100%;
- background:#ffd500;
- padding:12px;
- border-radius:7px;
- font-weight:bold;
+.old-price{
+  color:#888;
+  text-decoration:line-through;
+  font-size:13px;
+  margin-left:5px;
 }
 
-/* ENGINEERING BANNER */
-
-.engineering{
- display:flex;
- background:#061d50;
- color:white;
- min-height:280px;
+.product-actions{
+  display:flex;
+  gap:6px;
+  margin-top:10px;
 }
 
-.engineering-content{
- width:48%;
- padding:35px 3%;
+.product-actions button{
+  flex:1;
+  padding:10px 5px;
+  border-radius:7px;
+  color:white;
+  background:var(--red);
+  font-weight:bold;
+  font-size:12px;
 }
 
-.engineering-content h2{
- font-size:32px;
- margin-bottom:12px;
+.product-actions .details{
+  background:var(--blue);
 }
 
-.engineering-content p{
- line-height:1.5;
+/* BANNER */
+
+.banner{
+  margin:20px 2%;
+  background:linear-gradient(110deg,#d7ecff,#ffffff 55%,#ed001c 55%);
+  border-radius:15px;
+  padding:30px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:20px;
 }
 
-.engineering-content ul{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin-top:22px;
- list-style:none;
- font-size:14px;
+.banner h2{
+  font-size:30px;
+  margin-bottom:10px;
 }
 
-.engineering-content li:before{
- content:"✔ ";
- color:#ffd500;
+.banner p{
+  margin:10px 0;
 }
 
-.engineering-image{
- width:52%;
+.banner button{
+  background:var(--red);
+  color:white;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:bold;
 }
 
-.engineering-image img{
- width:100%;
- height:100%;
- object-fit:cover;
+.banner-right{
+  color:white;
+  padding:10px;
 }
 
-/* WHY CHOOSE */
-
-.why-grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:15px;
+.banner-right h2{
+  font-size:24px;
 }
 
-.why-card{
- display:flex;
- align-items:center;
- gap:13px;
- padding:15px;
- background:white;
- border-radius:10px;
+/* BENEFITS */
+
+.benefits{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  padding:10px 2% 20px;
 }
 
-.why-icon{
- font-size:35px;
- color:#0754bd;
-}
-
-.why-card h3{
- font-size:16px;
- margin-bottom:5px;
-}
-
-.why-card p{
- font-size:12px;
- color:#65728a;
-}
-
-/* REVIEW */
-
-.review{
- background:white;
- padding:25px 3%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
-}
-
-.review-text{
- flex:1;
-}
-
-.review-text h2{
- margin-bottom:15px;
-}
-
-.stars{
- color:#ffbd00;
- font-size:23px;
-}
-
-.review-banner{
- flex:1.5;
- background:linear-gradient(110deg,#061d50,#0870dc);
- color:white;
- padding:35px;
- border-radius:20px;
- text-align:center;
-}
-
-.review-banner h2{
- font-size:30px;
-}
-
-.review-banner span{
- color:#ffd500;
+.benefit{
+  background:white;
+  padding:15px 8px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:bold;
+  border:1px solid #e2e7f2;
 }
 
 /* FOOTER */
 
 footer{
- background:#041943;
- color:white;
- padding:35px 3% 15px;
+  background:#172033;
+  color:white;
+  padding:30px 20px 90px;
+  text-align:center;
+  line-height:2;
 }
 
-.footer-grid{
- display:grid;
- grid-template-columns:1.3fr 1fr 1.2fr 1fr 1fr;
- gap:25px;
+footer a{
+  color:white;
 }
 
-footer h3{
- margin-bottom:18px;
+/* BOTTOM NAV */
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:white;
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+  border-top:1px solid #ddd;
+  z-index:100;
 }
 
-footer p,footer a{
- display:block;
- color:#e2eaff;
- text-decoration:none;
- font-size:14px;
- margin:12px 0;
+.bottom-nav button{
+  background:transparent;
+  color:#172033;
+  font-size:13px;
+  font-weight:bold;
 }
 
-.footer-bottom{
- border-top:1px solid #45618e;
- margin-top:30px;
- padding-top:18px;
- font-size:13px;
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:10px;
+.bottom-nav span{
+  display:block;
+  font-size:22px;
+  margin-bottom:3px;
 }
 
-/* MODALS */
+/* MODAL */
 
 .modal{
- display:none;
- position:fixed;
- inset:0;
- background:#0009;
- z-index:500;
- justify-content:center;
- align-items:center;
- padding:15px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:500;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
 }
 
-.modal-box{
- background:white;
- width:100%;
- max-width:480px;
- padding:25px;
- border-radius:15px;
- max-height:90vh;
- overflow:auto;
+.modal-content{
+  background:white;
+  padding:22px;
+  width:100%;
+  max-width:450px;
+  border-radius:15px;
+  max-height:90vh;
+  overflow:auto;
 }
 
-.modal-box h2{
- color:#092b65;
- margin-bottom:20px;
+.modal-content h2{
+  margin-bottom:15px;
 }
 
-.modal-box input,
-.modal-box textarea,
-.modal-box select{
- width:100%;
- padding:13px;
- margin-bottom:13px;
- border:1px solid #d5dce8;
- border-radius:7px;
- outline:none;
+.modal-content input,
+.modal-content textarea,
+.modal-content select{
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:15px;
 }
 
-.modal-box textarea{
- min-height:80px;
- resize:vertical;
+.modal-content textarea{
+  min-height:80px;
 }
 
 .submit-btn{
- background:#0754bd;
- color:white;
- padding:14px;
- width:100%;
- border-radius:8px;
- font-weight:bold;
+  width:100%;
+  background:var(--red);
+  color:white;
+  padding:14px;
+  border-radius:8px;
+  font-weight:bold;
+  margin-top:10px;
 }
 
-.close{
- float:right;
- font-size:25px;
- cursor:pointer;
- color:#555;
-}
-
-#status{
- margin-top:12px;
- text-align:center;
- font-size:14px;
+.close-btn{
+  float:right;
+  background:#eee;
+  padding:7px 12px;
+  border-radius:5px;
 }
 
 /* WHATSAPP */
 
 .whatsapp{
- position:fixed;
- right:18px;
- bottom:20px;
- background:#20c66a;
- color:white;
- padding:14px 18px;
- border-radius:40px;
- text-decoration:none;
- font-weight:bold;
- z-index:200;
- box-shadow:0 3px 12px #0003;
+  position:fixed;
+  right:15px;
+  bottom:85px;
+  background:#25d366;
+  color:white;
+  border-radius:50%;
+  padding:14px;
+  font-size:25px;
+  text-decoration:none;
+  z-index:90;
 }
 
 /* MOBILE */
 
-@media(max-width:850px){
+@media(max-width:600px){
 
- header{
-  flex-wrap:wrap;
-  gap:12px;
- }
+  header{
+    padding:10px;
+    gap:7px;
+  }
 
- nav{
-  width:100%;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
- }
+  .logo{
+    min-width:auto;
+    gap:5px;
+  }
 
- .hero{
-  flex-direction:column;
-  text-align:center;
- }
+  .logo-icon{
+    font-size:29px;
+  }
 
- .hero h1{
-  font-size:35px;
- }
+  .logo h1{
+    font-size:19px;
+  }
 
- .hero-image{
-  width:100%;
- }
+  .logo p{
+    font-size:8px;
+  }
 
- .categories{
-  grid-template-columns:repeat(4,1fr);
- }
+  .search-box{
+    padding:2px 7px;
+  }
 
- .services-grid{
-  grid-template-columns:repeat(2,1fr);
- }
+  .search-box input{
+    padding:9px 3px;
+    font-size:12px;
+  }
 
- .products-grid{
-  grid-template-columns:repeat(2,1fr);
- }
+  .cart-button{
+    font-size:23px;
+  }
 
- .why-grid{
-  grid-template-columns:repeat(2,1fr);
- }
+  section{
+    padding:15px 10px;
+  }
 
- .engineering-content{
-  width:100%;
- }
+  .section-heading h2{
+    font-size:20px;
+  }
 
- .engineering-image{
-  display:none;
- }
+  .view-all{
+    padding:9px 10px;
+    font-size:12px;
+  }
 
- .review{
-  flex-direction:column;
- }
+  .category-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:7px;
+  }
 
- .footer-grid{
-  grid-template-columns:repeat(2,1fr);
- }
+  .category-card{
+    border-radius:10px;
+  }
+
+  .category-card img{
+    height:75px;
+    padding:4px;
+  }
+
+  .category-card h3{
+    font-size:11px;
+    padding:5px 2px 9px;
+    min-height:35px;
+  }
+
+  .product-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .product-card{
+    padding:8px;
+  }
+
+  .product-card img{
+    height:120px;
+  }
+
+  .product-card h3{
+    font-size:14px;
+  }
+
+  .product-actions button{
+    font-size:10px;
+  }
+
+  .banner{
+    padding:15px;
+    gap:8px;
+  }
+
+  .banner h2{
+    font-size:19px;
+  }
+
+  .banner-right h2{
+    font-size:17px;
+  }
+
+  .benefits{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .benefit{
+    font-size:12px;
+  }
 
 }
 
-@media(max-width:480px){
+@media(max-width:360px){
+  .category-card img{
+    height:62px;
+  }
 
- .topbar{
-  justify-content:center;
-  text-align:center;
- }
+  .category-card h3{
+    font-size:10px;
+  }
 
- .logo{
-  font-size:28px;
- }
-
- .hero h1{
-  font-size:32px;
- }
-
- .section-title h2{
-  font-size:23px;
- }
-
- .categories{
-  grid-template-columns:repeat(2,1fr);
- }
-
- .services-grid{
-  grid-template-columns:1fr;
- }
-
- .why-grid{
-  grid-template-columns:1fr 1fr;
- }
-
- .footer-grid{
-  grid-template-columns:1fr 1fr;
- }
-
- .engineering-content h2{
-  font-size:25px;
- }
-
+  .logo h1{
+    font-size:16px;
+  }
 }
 
 </style>
@@ -685,966 +532,884 @@ footer p,footer a{
 
 <body>
 
-<!-- TOP BAR -->
-
-<div class="topbar">
-<div>☎ 6206819452 | WhatsApp Support</div>
-<div>🚚 Easy EMI | Free Delivery | Expert Support</div>
-</div>
-
 <!-- HEADER -->
 
 <header>
 
-<div class="logo">
-⚡ VOLTERA
-<small>Home Appliances & Electrical Services</small>
-</div>
+  <div class="logo">
+    <div class="logo-icon">💡</div>
+    <div>
+      <h1>VOLTERA</h1>
+      <p>Home Appliances & Electrical Services</p>
+    </div>
+  </div>
 
-<nav>
-<a href="#home" class="navbtn">Home</a>
-<a href="#appliances">Products</a>
-<a href="#services">Services</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
-</nav>
+  <div class="search-box">
+    🔍
+    <input type="search"
+    id="searchInput"
+    placeholder="Search Products or Services..."
+    oninput="searchItems()">
+  </div>
 
-<div>
-<input class="search" id="search" placeholder="Search products...">
-<button class="cart" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
-</div>
+  <button class="cart-button" onclick="showCart()">
+    🛒
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
 
 </header>
 
-<!-- HERO -->
 
-<section class="hero" id="home">
+<!-- HOME APPLIANCES -->
 
-<div class="hero-content">
+<section id="home">
 
-<h1>
-Smart Living.<br>
-<span>Reliable Solutions.</span>
-</h1>
+  <div class="section-heading">
+    <h2>🏠 Home Appliances</h2>
+    <button class="view-all"
+    onclick="showProducts()">View All →</button>
+  </div>
 
-<p>
-Premium Home Appliances &<br>
-Professional Electrical Services
-</p>
+  <div class="category-grid" id="productCategories">
 
-<div class="hero-buttons">
-
-<button class="btn-yellow"
-onclick="document.getElementById('appliances').scrollIntoView({behavior:'smooth'})">
-🛒 Shop Products →
-</button>
-
-<button class="btn-outline"
-onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
-🔧 Book a Service →
-</button>
-
-</div>
-
-<div class="trust">
-<span>🛡 Trusted Brand</span>
-<span>⚡ Quality Products</span>
-<span>🤝 Professional Service</span>
-</div>
-
-</div>
-
-<div class="hero-image">
-<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
-alt="Modern Home">
-</div>
+  </div>
 
 </section>
 
-<!-- APPLIANCES -->
-
-<section class="section" id="appliances">
-
-<div class="section-title">
-<span></span>
-<h2>Our Home Appliances</h2>
-<span></span>
-</div>
-
-<div class="categories">
-
-<div class="category" onclick="filterProducts('Air Conditioner')">
-<img src="https://images.unsplash.com/photo-1631545806609-5d8a2c7f9c3b?w=300">
-<h4>Air Conditioner</h4>
-</div>
-
-<div class="category" onclick="filterProducts('Refrigerator')">
-<img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=300">
-<h4>Refrigerator</h4>
-</div>
-
-<div class="category" onclick="filterProducts('Washing Machine')">
-<img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=300">
-<h4>Washing Machine</h4>
-</div>
-
-<div class="category" onclick="filterProducts('Geyser')">
-<img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=300">
-<h4>Geyser</h4>
-</div>
-
-<div class="category" onclick="filterProducts('Air Cooler')">
-<img src="https://images.unsplash.com/photo-1635274605632-6d7d3a6a4c3e?w=300">
-<h4>Air Cooler</h4>
-</div>
-
-<div class="category" onclick="filterProducts('Mixer Grinder')">
-<img src="https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=300">
-<h4>Mixer Grinder</h4>
-</div>
-
-<div class="category" onclick="filterProducts('Water Purifier')">
-<img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=300">
-<h4>Water Purifier</h4>
-</div>
-
-<div class="category" onclick="filterProducts('Kitchen Appliances')">
-<img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=300">
-<h4>Kitchen Appliances</h4>
-</div>
-
-</div>
-
-</section>
-
-<!-- SERVICES BOOKING -->
-
-<section class="services-section" id="services">
-
-<div class="section-title">
-<span></span>
-<h2>Our Electrical Services</h2>
-<span></span>
-</div>
-
-<div class="services-grid" id="servicesGrid">
-
-<!-- Services loaded from Google Sheets -->
-
-</div>
-
-</section>
 
 <!-- PRODUCTS -->
 
-<section class="section" id="productSection">
+<section id="products">
 
-<div class="section-title">
-<span></span>
-<h2>Our Products</h2>
-<span></span>
-</div>
+  <div class="section-heading">
+    <h2>🛍️ Popular Products</h2>
+  </div>
 
-<div class="products-grid" id="productsGrid">
-
-<p>Loading Products...</p>
-
-</div>
+  <div class="product-grid" id="productGrid"></div>
 
 </section>
 
-<!-- ENGINEERING -->
 
-<section class="engineering" id="about">
+<!-- SERVICES -->
 
-<div class="engineering-content">
+<section id="services">
 
-<h2>Our Electrical<br>Engineering Services</h2>
+  <div class="section-heading">
+    <h2>🔧 Services Booking</h2>
 
-<p>Safe, Smart & Professional Electrical Solutions</p>
+    <button class="view-all"
+    onclick="showServices()">View All →</button>
+  </div>
 
-<ul>
-<li>Home Electrical Services</li>
-<li>AC Installation</li>
-<li>Electrical Installation</li>
-<li>Appliance Repair</li>
-<li>Wiring & Maintenance</li>
-<li>Commercial Services</li>
-</ul>
-
-<br>
-
-<button class="btn-yellow"
-onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
-Book Service Now →
-</button>
-
-</div>
-
-<div class="engineering-image">
-<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900">
-</div>
+  <div class="category-grid" id="serviceCategories"></div>
 
 </section>
 
-<!-- WHY CHOOSE -->
 
-<section class="section">
+<!-- SERVICE LIST -->
 
-<div class="section-title">
-<span></span>
-<h2>Why Choose VOLTERA?</h2>
-<span></span>
-</div>
+<section id="serviceList">
 
-<div class="why-grid">
+  <div class="section-heading">
+    <h2>⚡ Available Services</h2>
+  </div>
 
-<div class="why-card">
-<div class="why-icon">🏅</div>
-<div>
-<h3>Professional Service</h3>
-<p>Skilled Experts</p>
-</div>
-</div>
-
-<div class="why-card">
-<div class="why-icon">₹</div>
-<div>
-<h3>Affordable Pricing</h3>
-<p>Best Value</p>
-</div>
-</div>
-
-<div class="why-card">
-<div class="why-icon">💎</div>
-<div>
-<h3>Quality Products</h3>
-<p>Top Brands</p>
-</div>
-</div>
-
-<div class="why-card">
-<div class="why-icon">🎧</div>
-<div>
-<h3>Customer Support</h3>
-<p>Always Here</p>
-</div>
-</div>
-
-</div>
+  <div class="product-grid" id="serviceGrid"></div>
 
 </section>
 
-<!-- REVIEW -->
 
-<section class="review">
+<!-- PROMOTIONAL BANNER -->
 
-<div class="review-text">
+<div class="banner">
 
-<h2>What Our Customers Say</h2>
+  <div>
+    <h2>Smart Home.<br>Smart Choice.</h2>
 
-<div class="stars">★★★★★</div>
+    <p>Best Products | Best Service</p>
 
-<p>
-"Voltera service bahut hi acchi hai.
-Time par installation aur best support mila.
-Highly recommended!"
-</p>
+    <button onclick="showProducts()">Shop Now →</button>
+  </div>
 
-<br>
-<strong>— Amit Kumar, Patna</strong>
+  <div class="banner-right">
+    <h2>Professional Electrical Services</h2>
+
+    <p>✓ Installation</p>
+    <p>✓ Repairing</p>
+    <p>✓ Maintenance</p>
+
+    <button onclick="showServices()">Book Now →</button>
+  </div>
 
 </div>
 
-<div class="review-banner">
-<h2>Your Comfort<br>Our Priority</h2>
-<h2><span>VOLTERA</span></h2>
-<p>100% Customer Satisfaction</p>
+
+<!-- BENEFITS -->
+
+<div class="benefits">
+
+  <div class="benefit">🚚<br>Delivery<br>All India</div>
+
+  <div class="benefit">🛡️<br>Secure Payment<br>COD</div>
+
+  <div class="benefit">🎧<br>Customer Support<br>24×7</div>
+
+  <div class="benefit">🟢<br>WhatsApp<br>6206819452</div>
+
 </div>
 
-</section>
 
 <!-- FOOTER -->
 
-<footer id="contact">
+<footer>
 
-<div class="footer-grid">
+  <h2>VOLTERA</h2>
 
-<div>
-<h2>⚡ VOLTERA</h2>
-<p>Home Appliances & Electrical Services</p>
-<p>Smart Home. Smart Life.</p>
-</div>
+  <p>Home Appliances & Electrical Services</p>
 
-<div>
-<h3>Quick Links</h3>
-<a href="#home">Home</a>
-<a href="#appliances">Products</a>
-<a href="#services">Services</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
-</div>
+  <p>Professional Electrical Engineering Services</p>
 
-<div>
-<h3>Our Services</h3>
-<a href="#services">Home Electrical Services</a>
-<a href="#services">AC Installation</a>
-<a href="#services">Appliance Repair</a>
-<a href="#services">Commercial Services</a>
-</div>
+  <p>Customer Care: 6206819452</p>
 
-<div>
-<h3>Contact Us</h3>
-<p>☎ 6206819452</p>
-<p>📍 Patna, Bihar</p>
-<a href="mailto:info@voltera.in">✉ info@voltera.in</a>
-</div>
-
-<div>
-<h3>Follow Us</h3>
-<p>YouTube | Facebook</p>
-<p>Instagram</p>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-<p>© 2026 VOLTERA. All Rights Reserved.</p>
-<p>Privacy Policy | Terms & Conditions</p>
-</div>
+  <p>© 2026 VOLTERA. All Rights Reserved.</p>
 
 </footer>
 
-<!-- BOOKING MODAL -->
 
-<div class="modal" id="bookingModal">
+<!-- BOTTOM NAV -->
 
-<div class="modal-box">
+<div class="bottom-nav">
 
-<span class="close" onclick="closeModal('bookingModal')">×</span>
+  <button onclick="goTo('home')">
+    <span>🏠</span>Home
+  </button>
 
-<h2>Book Electrical Service</h2>
+  <button onclick="goTo('products')">
+    <span>▦</span>Products
+  </button>
 
-<form id="bookingForm">
+  <button onclick="goTo('services')">
+    <span>📅</span>Bookings
+  </button>
 
-<input name="name" placeholder="Customer Name" required>
+  <button onclick="showCart()">
+    <span>🛒</span>Cart
+  </button>
 
-<input name="phone" type="tel"
-placeholder="Mobile Number"
-pattern="[0-9]{10}" maxlength="10" required>
-
-<textarea name="address"
-placeholder="Full Address"
-required></textarea>
-
-<select name="service" id="bookingService" required>
-<option value="">Select Service</option>
-</select>
-
-<input name="date" type="date" id="bookingDate" required>
-
-<textarea name="message"
-placeholder="Additional Message (Optional)"></textarea>
-
-<button class="submit-btn" type="submit">
-Submit Booking
-</button>
-
-</form>
-
-<div id="status"></div>
+  <button onclick="goTo('footer')">
+    <span>•••</span>More
+  </button>
 
 </div>
 
-</div>
 
-<!-- CART MODAL -->
-
-<div class="modal" id="cartModal">
-<div class="modal-box">
-
-<span class="close" onclick="closeModal('cartModal')">×</span>
-
-<h2>Your Shopping Cart</h2>
-
-<div id="cartItems"></div>
-
-<h3 id="cartTotal">Total: ₹0</h3>
-
-<button class="submit-btn" onclick="checkout()">
-Proceed to Checkout
-</button>
-
-</div>
-</div>
-
-<!-- CHECKOUT MODAL -->
-
-<div class="modal" id="checkoutModal">
-
-<div class="modal-box">
-
-<span class="close" onclick="closeModal('checkoutModal')">×</span>
-
-<h2>Complete Your Order</h2>
-
-<form id="orderForm">
-
-<input name="name" placeholder="Customer Name" required>
-
-<input name="phone" type="tel"
-placeholder="Mobile Number"
-pattern="[0-9]{10}" maxlength="10" required>
-
-<textarea name="address" placeholder="Delivery Address" required></textarea>
-
-<button class="submit-btn" type="submit">
-Place Order
-</button>
-
-</form>
-
-<div id="orderStatus"></div>
-
-</div>
-</div>
+<!-- WHATSAPP -->
 
 <a class="whatsapp"
 href="https://wa.me/916206819452"
-target="_blank">
-WhatsApp
-</a>
+target="_blank">☏</a>
+
+
+<!-- BOOKING / ORDER MODAL -->
+
+<div class="modal" id="mainModal">
+
+  <div class="modal-content">
+
+    <button class="close-btn"
+    onclick="closeModal()">✕</button>
+
+    <div id="modalContent"></div>
+
+  </div>
+
+</div>
+
 
 <script>
 
-/* GOOGLE SHEETS API */
+/* WHATSAPP NUMBER */
 
-const API =
-"https://script.google.com/macros/s/AKfycbz8qmICG3bSd4iK9Z0NE-xDfxopTiJG9m_T_DdxC821ViIiJu2hRPXAQG8pFUwukDxtGQ/exec";
+const WHATSAPP = "916206819452";
 
-let products=[];
-let services=[];
-let cart=[];
 
-/* DEFAULT SERVICES */
+/* PRODUCT CATEGORIES */
 
-const defaultServices=[
+const categories = [
 
-{
-name:"Home Electrical Services",
-description:"Complete home electrical inspection and repair.",
-price:"Contact for Price",
-image:"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600"
-},
-
-{
-name:"AC Installation",
-description:"Professional AC installation and setup.",
-price:"Contact for Price",
-image:"https://images.unsplash.com/photo-1631545806609-5d8a2c7f9c3b?w=600"
-},
-
-{
-name:"Electrical Installation",
-description:"Safe electrical installation for home and office.",
-price:"Contact for Price",
-image:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600"
-},
-
-{
-name:"Appliance Repair",
-description:"Professional home appliance repair services.",
-price:"Contact for Price",
-image:"https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600"
-},
-
-{
-name:"Wiring & Maintenance",
-description:"Electrical wiring, maintenance and inspection.",
-price:"Contact for Price",
-image:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600"
-},
-
-{
-name:"Commercial Services",
-description:"Electrical engineering services for commercial spaces.",
-price:"Contact for Price",
-image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600"
-}
+ ["Fan","🌀"],
+ ["AC","❄️"],
+ ["Heater","🔥"],
+ ["Geyser","🚿"],
+ ["LED Lights","💡"],
+ ["Refrigerator","🧊"],
+ ["Cooler","🌬️"],
+ ["Washing Machine","🧺"],
+ ["Inverter","🔋"],
+ ["Tools","🧰"]
 
 ];
 
-/* LOAD SERVICES */
 
-async function loadServices(){
+/* SERVICE CATEGORIES */
 
-try{
+const serviceCategories = [
 
-const response=await fetch(API+"?action=services");
-const data=await response.json();
+ ["Home Electrical","🏠"],
+ ["AC Repair","❄️"],
+ ["Wiring","🔌"],
+ ["Fan Installation","🌀"],
+ ["Solar Installation","☀️"],
+ ["CCTV Installation","📹"],
+ ["Inverter Installation","🔋"],
+ ["Electrical Maintenance","👨‍🔧"],
+ ["Commercial Electrical","🏢"],
+ ["Industrial Electrical","🏭"]
 
-services=Array.isArray(data)?data:
-(data.services || []);
+];
 
-if(!services.length){
-services=defaultServices;
-}
 
-}catch(error){
+/* SAMPLE PRODUCTS */
 
-console.error("Services Error:",error);
-services=defaultServices;
+let products = [
 
-}
+ {id:"P001",name:"Ceiling Fan",category:"Fan",price:1800,image:"https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=400"},
+ {id:"P002",name:"Split AC",category:"AC",price:28000,image:"https://images.unsplash.com/photo-1631545806609-7f5c8c2f1c3e?w=400"},
+ {id:"P003",name:"Room Heater",category:"Heater",price:1200,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400"},
+ {id:"P004",name:"Water Geyser",category:"Geyser",price:4500,image:"https://images.unsplash.com/photo-1620626011761-996317b8d101?w=400"},
+ {id:"P005",name:"LED Bulb",category:"LED Lights",price:150,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400"},
+ {id:"P006",name:"Refrigerator",category:"Refrigerator",price:18000,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400"},
+ {id:"P007",name:"Air Cooler",category:"Cooler",price:6500,image:"https://images.unsplash.com/photo-1631545806609-7f5c8c2f1c3e?w=400"},
+ {id:"P008",name:"Washing Machine",category:"Washing Machine",price:14000,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400"},
+ {id:"P009",name:"Inverter",category:"Inverter",price:7500,image:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=400"},
+ {id:"P010",name:"Electrical Tool Kit",category:"Tools",price:999,image:"https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=400"}
 
-renderServices();
+];
 
-}
 
-/* LOAD PRODUCTS */
+/* SAMPLE SERVICES */
 
-async function loadProducts(){
+let services = serviceCategories.map((s,i)=>({
 
-try{
+ id:"S00"+(i+1),
+ name:s[0],
+ price:0,
+ image:"",
+ description:"Professional "+s[0]+" service."
 
-const response=await fetch(API+"?action=products");
-const data=await response.json();
+}));
 
-products=Array.isArray(data)?data:
-(data.products || []);
 
-renderProducts(products);
+/* CART */
 
-}catch(error){
+let cart=[];
 
-console.error("Products Error:",error);
 
-document.getElementById("productsGrid").innerHTML=
-"<p>Products load nahi ho paye.</p>";
+/* CATEGORY DISPLAY */
 
-}
+function loadCategories(){
 
-}
+ const box=document.getElementById("productCategories");
 
-/* RENDER PRODUCTS */
+ box.innerHTML=categories.map(c=>`
 
-function renderProducts(list){
+ <div class="category-card"
+ onclick="filterProducts('${c[0]}')">
 
-const grid=document.getElementById("productsGrid");
+ <div style="font-size:45px;padding-top:18px">
+ ${c[1]}
+ </div>
 
-grid.innerHTML="";
+ <h3>${c[0]}</h3>
 
-if(!list.length){
+ </div>
 
-grid.innerHTML="<p>Products coming soon.</p>";
-return;
-
-}
-
-list.forEach(p=>{
-
-if(p.Status && String(p.Status).toLowerCase()!=="active"){
-return;
-}
-
-const card=document.createElement("div");
-card.className="product-card";
-
-const img=document.createElement("img");
-img.src=p.Image || p.image || "";
-img.alt=p.Name || p.name || "VOLTERA Product";
-
-img.onerror=function(){
-this.src="https://placehold.co/300x200?text=VOLTERA";
-};
-
-const title=document.createElement("h3");
-title.textContent=p.Name || p.name || "Product";
-
-const price=document.createElement("p");
-price.textContent="₹"+(p.Price || p.price || 0);
-
-const btn=document.createElement("button");
-btn.textContent="Add to Cart";
-
-btn.onclick=function(){
-addToCart(p);
-};
-
-card.append(img,title,price,btn);
-grid.appendChild(card);
-
-});
+ `).join("");
 
 }
 
-/* SEARCH PRODUCTS */
 
-document.getElementById("search").addEventListener("input",function(){
+function loadServiceCategories(){
 
-const q=this.value.toLowerCase();
+ const box=document.getElementById("serviceCategories");
 
-const filtered=products.filter(p=>{
+ box.innerHTML=serviceCategories.map(c=>`
 
-const name=String(p.Name || p.name || "").toLowerCase();
-const category=String(p.Category || p.category || "").toLowerCase();
+ <div class="category-card"
+ onclick="filterServices('${c[0]}')">
 
-return name.includes(q) || category.includes(q);
+ <div style="font-size:45px;padding-top:18px">
+ ${c[1]}
+ </div>
 
-});
+ <h3>${c[0]}</h3>
 
-renderProducts(filtered);
+ </div>
 
-});
+ `).join("");
 
-/* CATEGORY FILTER */
+}
+
+
+/* PRODUCT DISPLAY */
+
+function displayProducts(list=products){
+
+ const box=document.getElementById("productGrid");
+
+ box.innerHTML=list.map(p=>`
+
+ <div class="product-card">
+
+ <img src="${p.image}"
+ alt="${p.name}"
+ onerror="this.src='https://placehold.co/300x200?text=VOLTERA'">
+
+ <h3>${p.name}</h3>
+
+ <div class="price">₹${Number(p.price).toLocaleString("en-IN")}</div>
+
+ <div class="product-actions">
+
+ <button class="details"
+ onclick="productDetails('${p.id}')">Details</button>
+
+ <button onclick="addCart('${p.id}')">Add +</button>
+
+ </div>
+
+ <button class="submit-btn"
+ onclick="buyNow('${p.id}')">Buy Now</button>
+
+ </div>
+
+ `).join("");
+
+}
+
 
 function filterProducts(category){
 
-const filtered=products.filter(p=>{
+ const list=products.filter(p=>p.category===category);
 
-const cat=String(p.Category || p.category || "").toLowerCase();
+ displayProducts(list);
 
-return cat.includes(category.toLowerCase());
-
-});
-
-renderProducts(filtered);
-
-document.getElementById("productSection")
-.scrollIntoView({behavior:"smooth"});
+ goTo("products");
 
 }
+
+
+function showProducts(){
+
+ displayProducts();
+
+ goTo("products");
+
+}
+
+
+/* PRODUCT DETAILS */
+
+function productDetails(id){
+
+ const p=products.find(x=>x.id===id);
+
+ if(!p)return;
+
+ openModal(`
+
+ <h2>${p.name}</h2>
+
+ <img src="${p.image}" style="width:100%;height:180px;object-fit:contain">
+
+ <h3 class="price">₹${Number(p.price).toLocaleString("en-IN")}</h3>
+
+ <p>Product ID: ${p.id}</p>
+
+ <p>Category: ${p.category}</p>
+
+ <button class="submit-btn"
+ onclick="buyNow('${p.id}')">Buy Now</button>
+
+ `);
+
+}
+
 
 /* ADD TO CART */
 
-function addToCart(product){
+function addCart(id){
 
-const id=product.ID || product.ProductID || product.id || product.Name;
+ const p=products.find(x=>x.id===id);
 
-const found=cart.find(p=>
-(p.ID || p.ProductID || p.id || p.Name)===id
-);
+ if(!p)return;
 
-if(found){
+ const existing=cart.find(x=>x.id===id);
 
-found.quantity++;
+ if(existing){
+ existing.qty++;
+ }else{
+ cart.push({...p,qty:1});
+ }
 
-}else{
+ document.getElementById("cartCount").innerText=
 
-cart.push({...product,quantity:1});
+ cart.reduce((a,b)=>a+b.qty,0);
 
-}
-
-updateCart();
-
-alert("Product added to cart!");
+ alert("Product added to cart!");
 
 }
 
-/* UPDATE CART */
 
-function updateCart(){
+/* CART DISPLAY */
 
-const count=cart.reduce((total,p)=>total+p.quantity,0);
+function showCart(){
 
-document.getElementById("cartCount").textContent=count;
+ let html="<h2>🛒 Your Cart</h2>";
 
-}
+ if(cart.length===0){
 
-/* OPEN CART */
+ html+="<p>Your cart is empty.</p>";
 
-function openCart(){
+ }else{
 
-const box=document.getElementById("cartItems");
+ cart.forEach(p=>{
 
-box.innerHTML="";
+ html+=`
 
-let total=0;
+ <p style="padding:10px;border-bottom:1px solid #ddd">
 
-cart.forEach((p,index)=>{
+ ${p.name} × ${p.qty}
 
-const price=Number(p.Price || p.price || 0);
+ <br>₹${p.price*p.qty}
 
-total+=price*p.quantity;
+ <button onclick="removeCart('${p.id}')">Remove</button>
 
-const row=document.createElement("div");
+ </p>`;
 
-row.style.padding="12px";
-row.style.borderBottom="1px solid #ddd";
+ });
 
-const name=document.createElement("p");
+ let total=cart.reduce((a,b)=>a+b.price*b.qty,0);
 
-name.textContent=
-(p.Name || p.name)+" × "+p.quantity+" = ₹"+(price*p.quantity);
+ html+=`<h3>Total: ₹${total.toLocaleString("en-IN")}</h3>`;
 
-const remove=document.createElement("button");
+ html+=`<button class="submit-btn" onclick="checkout()">Place Order</button>`;
 
-remove.textContent="Remove";
-remove.style.padding="7px";
-remove.style.marginTop="8px";
+ }
 
-remove.onclick=function(){
-
-cart.splice(index,1);
-
-updateCart();
-openCart();
-
-};
-
-row.append(name,remove);
-
-box.appendChild(row);
-
-});
-
-document.getElementById("cartTotal").textContent="Total: ₹"+total;
-
-document.getElementById("cartModal").style.display="flex";
+ openModal(html);
 
 }
 
-/* CHECKOUT */
 
-function checkout(){
+function removeCart(id){
 
-if(cart.length===0){
+ cart=cart.filter(p=>p.id!==id);
 
-alert("Your cart is empty!");
-return;
+ document.getElementById("cartCount").innerText=
 
-}
+ cart.reduce((a,b)=>a+b.qty,0);
 
-closeModal("cartModal");
-
-document.getElementById("checkoutModal").style.display="flex";
+ showCart();
 
 }
 
-/* OPEN SERVICE BOOKING */
 
-function openBooking(service){
+/* BUY NOW */
 
-document.getElementById("bookingService").value=service;
+function buyNow(id){
 
-document.getElementById("status").textContent="";
+ const p=products.find(x=>x.id===id);
 
-document.getElementById("bookingModal").style.display="flex";
+ if(!p)return;
 
-}
+ openModal(`
 
-/* DATE VALIDATION */
+ <h2>Buy ${p.name}</h2>
 
-document.getElementById("bookingDate").min=
-new Date().toISOString().split("T")[0];
+ <form onsubmit="submitOrder(event,'${p.id}')">
 
-/* BOOKING SUBMISSION */
+ <input name="name" placeholder="Customer Name" required>
 
-document.getElementById("bookingForm")
-.addEventListener("submit",async function(e){
+ <input name="phone" type="tel"
+ placeholder="Mobile Number" required>
 
-e.preventDefault();
+ <input name="address" placeholder="Full Address" required>
 
-const form=this;
-const btn=form.querySelector("button");
+ <input name="pin" placeholder="PIN Code" required>
 
-btn.disabled=true;
-btn.textContent="Submitting...";
+ <input name="qty" type="number"
+ value="1" min="1" required>
 
-const f=new FormData(form);
+ <select name="payment">
 
-const payload={
+ <option>Cash on Delivery</option>
 
-action:"booking",
+ <option disabled>UPI (Coming Soon)</option>
 
-name:f.get("name"),
-phone:f.get("phone"),
-address:f.get("address"),
-service:f.get("service"),
-date:f.get("date"),
-message:f.get("message")
+ </select>
 
-};
+ <button class="submit-btn">Continue on WhatsApp</button>
 
-try{
+ </form>
 
-await fetch(API,{
-
-method:"POST",
-
-mode:"no-cors",
-
-headers:{
-"Content-Type":"application/x-www-form-urlencoded"
-},
-
-body:new URLSearchParams({
-
-payload:JSON.stringify(payload)
-
-})
-
-});
-
-document.getElementById("status").textContent=
-"Booking request sent! We will contact you soon.";
-
-form.reset();
-
-}catch(error){
-
-document.getElementById("status").textContent=
-"Booking failed. Please try again.";
-
-console.error(error);
+ `);
 
 }
 
-btn.disabled=false;
-btn.textContent="Submit Booking";
-
-});
 
 /* ORDER SUBMISSION */
 
-document.getElementById("orderForm")
-.addEventListener("submit",async function(e){
+function submitOrder(e,id){
 
-e.preventDefault();
+ e.preventDefault();
 
-if(cart.length===0){
+ const p=products.find(x=>x.id===id);
 
-alert("Your cart is empty!");
-return;
+ const f=new FormData(e.target);
+
+ let msg=`VOLTERA PRODUCT ORDER%0A%0A`;
+
+ msg+=`Product: ${p.name}%0A`;
+
+ msg+=`Price: ₹${p.price}%0A`;
+
+ msg+=`Quantity: ${f.get("qty")}%0A`;
+
+ msg+=`Customer: ${f.get("name")}%0A`;
+
+ msg+=`Phone: ${f.get("phone")}%0A`;
+
+ msg+=`Address: ${f.get("address")}%0A`;
+
+ msg+=`PIN: ${f.get("pin")}%0A`;
+
+ msg+=`Payment: ${f.get("payment")}`;
+
+ window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,"_blank");
 
 }
 
-const form=this;
-const btn=form.querySelector("button");
 
-btn.disabled=true;
-btn.textContent="Submitting...";
+/* CART CHECKOUT */
 
-const f=new FormData(form);
+function checkout(){
 
-const total=cart.reduce((sum,p)=>{
+ if(cart.length===0)return;
 
-return sum+
-(Number(p.Price || p.price || 0)*p.quantity);
+ openModal(`
 
-},0);
+ <h2>Customer Details</h2>
 
-const payload={
+ <form onsubmit="submitCart(event)">
 
-action:"order",
+ <input name="name" placeholder="Name" required>
 
-name:f.get("name"),
-phone:f.get("phone"),
-address:f.get("address"),
+ <input name="phone" type="tel" placeholder="Mobile Number" required>
 
-product:cart.map(p=>
-(p.Name || p.name)+" x "+p.quantity
-).join(", "),
+ <input name="address" placeholder="Full Address" required>
 
-quantity:cart.reduce((sum,p)=>sum+p.quantity,0),
+ <input name="pin" placeholder="PIN Code" required>
 
-amount:total,
+ <select name="payment">
 
-payment:"Cash on Delivery"
+ <option>Cash on Delivery</option>
 
-};
+ <option disabled>UPI (Coming Soon)</option>
 
-try{
+ </select>
 
-await fetch(API,{
+ <button class="submit-btn">Place Order on WhatsApp</button>
 
-method:"POST",
+ </form>
 
-mode:"no-cors",
+ `);
 
-headers:{
-"Content-Type":"application/x-www-form-urlencoded"
-},
+}
 
-body:new URLSearchParams({
 
-payload:JSON.stringify(payload)
+function submitCart(e){
 
-})
+ e.preventDefault();
+
+ const f=new FormData(e.target);
+
+ let msg="VOLTERA CART ORDER%0A%0A";
+
+ cart.forEach(p=>{
+
+ msg+=`${p.name} x ${p.qty} = ₹${p.price*p.qty}%0A`;
+
+ });
+
+ msg+=`%0ACustomer: ${f.get("name")}`;
+
+ msg+=`%0APhone: ${f.get("phone")}`;
+
+ msg+=`%0AAddress: ${f.get("address")}`;
+
+ msg+=`%0APIN: ${f.get("pin")}`;
+
+ msg+=`%0APayment: ${f.get("payment")}`;
+
+ window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,"_blank");
+
+}
+
+
+/* SERVICES */
+
+function displayServices(list=services){
+
+ const box=document.getElementById("serviceGrid");
+
+ box.innerHTML=list.map(s=>`
+
+ <div class="product-card">
+
+ <div style="font-size:65px;text-align:center;padding:15px">
+
+ ${serviceCategories.find(c=>c[0]===s.name)?.[1]||"🔧"}
+
+ </div>
+
+ <h3>${s.name}</h3>
+
+ <p>${s.description||"Professional Electrical Service"}</p>
+
+ <div class="price">
+
+ ${Number(s.price)>0?"₹"+s.price:"Price on Request"}
+
+ </div>
+
+ <button class="submit-btn"
+ onclick="bookService('${s.id}')">Book Now</button>
+
+ </div>
+
+ `).join("");
+
+}
+
+
+function filterServices(name){
+
+ const list=services.filter(s=>s.name===name);
+
+ displayServices(list);
+
+ goTo("serviceList");
+
+}
+
+
+function showServices(){
+
+ displayServices();
+
+ goTo("serviceList");
+
+}
+
+
+/* SERVICE BOOKING */
+
+function bookService(id){
+
+ const s=services.find(x=>x.id===id);
+
+ if(!s)return;
+
+ openModal(`
+
+ <h2>Book ${s.name}</h2>
+
+ <p>${s.description||""}</p>
+
+ <form onsubmit="submitBooking(event,'${s.id}')">
+
+ <input name="name" placeholder="Your Name" required>
+
+ <input name="phone" type="tel" placeholder="Mobile Number" required>
+
+ <input name="address" placeholder="Full Address" required>
+
+ <input name="pin" placeholder="PIN Code" required>
+
+ <input name="date" type="date" required>
+
+ <textarea name="problem"
+ placeholder="Describe your problem"></textarea>
+
+ <button class="submit-btn">Book Service on WhatsApp</button>
+
+ </form>
+
+ `);
+
+}
+
+
+function submitBooking(e,id){
+
+ e.preventDefault();
+
+ const s=services.find(x=>x.id===id);
+
+ const f=new FormData(e.target);
+
+ let msg=`VOLTERA SERVICE BOOKING%0A%0A`;
+
+ msg+=`Service: ${s.name}%0A`;
+
+ msg+=`Name: ${f.get("name")}%0A`;
+
+ msg+=`Phone: ${f.get("phone")}%0A`;
+
+ msg+=`Address: ${f.get("address")}%0A`;
+
+ msg+=`PIN: ${f.get("pin")}%0A`;
+
+ msg+=`Date: ${f.get("date")}%0A`;
+
+ msg+=`Problem: ${f.get("problem")}`;
+
+ window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,"_blank");
+
+}
+
+
+/* SEARCH */
+
+function searchItems(){
+
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+
+ const p=products.filter(x=>
+   x.name.toLowerCase().includes(q) ||
+   x.category.toLowerCase().includes(q)
+ );
+
+ const s=services.filter(x=>
+   x.name.toLowerCase().includes(q) ||
+   (x.description || "").toLowerCase().includes(q)
+ );
+
+ if(q===""){
+   displayProducts();
+   displayServices();
+   return;
+ }
+
+ displayProducts(p);
+ displayServices(s);
+
+ goTo("products");
+}
+
+
+/* MODAL */
+
+function openModal(html){
+
+ document.getElementById("modalContent").innerHTML=html;
+
+ document.getElementById("mainModal").style.display="flex";
+
+}
+
+
+function closeModal(){
+
+ document.getElementById("mainModal").style.display="none";
+
+}
+
+
+/* NAVIGATION */
+
+function goTo(id){
+
+ const el=document.getElementById(id);
+
+ if(el){
+   el.scrollIntoView({
+     behavior:"smooth",
+     block:"start"
+   });
+ }
+
+}
+
+
+/* INITIAL LOAD */
+
+loadCategories();
+
+loadServiceCategories();
+
+displayProducts();
+
+displayServices();
+
+
+/* MODAL CLOSE ON OUTSIDE CLICK */
+
+document.getElementById("mainModal").addEventListener("click",function(e){
+
+ if(e.target===this){
+   closeModal();
+ }
 
 });
 
-document.getElementById("orderStatus").textContent=
-"Order request sent! Thank you for shopping with VOLTERA.";
-
-cart=[];
-
-updateCart();
-
-form.reset();
-
-}catch(error){
-
-document.getElementById("orderStatus").textContent=
-"Order failed. Please try again.";
-
-console.error(error);
-
-}
-
-btn.disabled=false;
-btn.textContent="Place Order";
-
-});
-
-/* CLOSE MODAL */
-
-function closeModal(id){
-
-document.getElementById(id).style.display="none";
-
-}
-
-/* OUTSIDE CLICK CLOSE */
-
-window.addEventListener("click",function(e){
-
-if(e.target.classList.contains("modal")){
-
-e.target.style.display="none";
-
-}
-
-});
 
 /* ESCAPE KEY */
 
 document.addEventListener("keydown",function(e){
 
-if(e.key==="Escape"){
-
-document.querySelectorAll(".modal").forEach(modal=>{
-
-modal.style.display="none";
+ if(e.key==="Escape"){
+   closeModal();
+ }
 
 });
 
-}
+
+/* FOOTER NAVIGATION */
+
+document.querySelectorAll(".bottom-nav button").forEach(button=>{
+
+ button.addEventListener("click",function(){
+
+   const text=this.innerText.toLowerCase();
+
+   if(text.includes("home")){
+     goTo("home");
+   }
+
+   else if(text.includes("products")){
+     showProducts();
+   }
+
+   else if(text.includes("bookings")){
+     showServices();
+   }
+
+   else if(text.includes("cart")){
+     showCart();
+   }
+
+   else if(text.includes("more")){
+     document.querySelector("footer").scrollIntoView({
+       behavior:"smooth"
+     });
+   }
+
+ });
 
 });
 
-/* START WEBSITE */
-
-document.addEventListener("DOMContentLoaded",function(){
-
-loadProducts();
-
-loadServices();
-
-updateCart();
-
-});
 
 </script>
 
