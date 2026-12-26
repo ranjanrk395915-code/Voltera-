@@ -1417,8 +1417,6 @@ document.querySelectorAll(".bottom-nav button").forEach(button=>{
 
 const API_URL = "https://script.google.com/macros/s/AKfycbykU3ojrKWnw9aqymE3maprNZhOhpGByBDrhPmyek_N91ZhJf6rpojB6PfGuctOYQtxhQ/exec";
 
-/* VOLTERA PRODUCTS FROM GOOGLE SHEET */
-
 function loadProducts() {
 
     const script = document.createElement("script");
@@ -1426,76 +1424,74 @@ function loadProducts() {
 
     window[callbackName] = function(response) {
 
-        if (response && response.success && Array.isArray(response.data)) {
+        console.log("API RESPONSE:", response);
 
-            // Sheet ke column names se extra spaces hatana
+        if (response && response.success) {
+
+            const rows = Array.isArray(response.data)
+                ? response.data
+                : (response.data.Products || []);
+
             function getValue(row, key) {
 
-                const actualKey = Object.keys(row).find(
+                const found = Object.keys(row).find(
                     k => k.trim().toLowerCase() === key.toLowerCase()
                 );
 
-                return actualKey ? row[actualKey] : "";
+                return found ? row[found] : "";
+
             }
 
-            const updatedProducts = response.data
-
+            const updatedProducts = rows
                 .filter(p =>
                     String(getValue(p, "Status"))
-                    .trim()
-                    .toLowerCase() === "active"
+                    .trim().toLowerCase() === "active"
                 )
-
                 .map(p => ({
 
-                    id: String(getValue(p, "Product_ID")),
+                    id: String(getValue(p, "Product_ID")).trim(),
                     name: String(getValue(p, "Product_Name")).trim(),
                     category: String(getValue(p, "Category")).trim(),
                     brand: String(getValue(p, "Brand")).trim(),
-
                     price: Number(getValue(p, "Price")) || 0,
                     oldPrice: Number(getValue(p, "Old_Price")) || 0,
-
                     image: String(getValue(p, "Image_URL")).trim()
                         || "https://placehold.co/300x200?text=VOLTERA",
-
                     description: String(getValue(p, "Description")).trim(),
                     stock: getValue(p, "Stock"),
-                    warranty: String(getValue(p, "Warranty")).trim()
+                    warranty: getValue(p, "Warranty")
 
                 }));
 
             products.splice(0, products.length, ...updatedProducts);
 
-            displayProducts(products);
+            displayProducts();
 
-            console.log("VOLTERA PRODUCTS SUCCESS:", products);
+            console.log("FINAL PRODUCTS:", products);
 
         } else {
 
-            console.error("Product API Error:", response);
+            console.error("API ERROR:", response);
 
         }
 
         delete window[callbackName];
         script.remove();
+
     };
 
     script.onerror = function() {
-
-        console.error("VOLTERA API CONNECTION FAILED");
-
-        delete window[callbackName];
+        console.error("API CONNECTION FAILED");
         script.remove();
     };
 
-    script.src = API_URL
-        + "?action=Products&callback="
-        + callbackName
-        + "&t="
-        + Date.now();
+    script.src = API_URL +
+        "?action=Products&callback=" +
+        callbackName +
+        "&t=" + Date.now();
 
     document.body.appendChild(script);
+
 }
 
 loadProducts();
