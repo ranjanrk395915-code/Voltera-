@@ -1426,25 +1426,27 @@ function loadProducts() {
 
     window[callbackName] = function(response) {
 
-        if (response && response.success && Array.isArray(response.data)) {
+        if (response && response.success &&const rows = Array.isArray(response.data)
+    ? response.data
+    : (response.data.Products || []);
 
-            const updatedProducts = response.data
-                .filter(p => String(p.Status).trim().toLowerCase() === "active")
-                .map(p => ({
-                    id: String(p.Product_ID),
-                    name: String(p.Product_Name),
-                    category: String(p.Category),
-                    price: Number(p.Price) || 0,
-                    image: String(p.Image_URL || ""),
-                    description: String(p.Description || ""),
-                    brand: String(p.Brand || ""),
-                    stock: p.Stock,
-                    warranty: p.Warranty
-                }));
+const updatedProducts = rows
+    .filter(p => String(p.Status).trim().toLowerCase() === "active")
+    .map(p => ({
+        id: String(p.Product_ID),
+        name: String(p.Product_Name),
+        category: String(p.Category),
+        brand: String(p.Brand || ""),
+        price: Number(p.Price) || 0,
+        oldPrice: Number(p.Old_Price) || 0,
+        image: String(p.Image_URL || ""),
+        description: String(p.Description || ""),
+        stock: p.Stock,
+        warranty: p.Warranty
+    }));
 
-            products.splice(0, products.length, ...updatedProducts);
-
-            displayProducts(products);
+products.splice(0, products.length, ...updatedProducts);
+displayProducts(products);
 
             console.log("VOLTERA PRODUCTS SUCCESS:", products);
 
