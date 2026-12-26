@@ -1417,71 +1417,57 @@ document.querySelectorAll(".bottom-nav button").forEach(button=>{
 
 const API_URL = "https://script.google.com/macros/s/AKfycbykU3ojrKWnw9aqymE3maprNZhOhpGByBDrhPmyek_N91ZhJf6rpojB6PfGuctOYQtxhQ/exec";
 
-/* GOOGLE SHEET PRODUCT LOADING */
+/* VOLTERA PRODUCTS FROM GOOGLE SHEET */
 
 function loadProducts() {
 
     const script = document.createElement("script");
-
     const callbackName = "volteraProductsCallback";
 
     window[callbackName] = function(response) {
 
-        console.log("VOLTERA GOOGLE SHEET DATA:", response);
+        if (response && response.success && Array.isArray(response.data)) {
 
-        if (response.success) {
+            const updatedProducts = response.data
+                .filter(p => String(p.Status).trim().toLowerCase() === "active")
+                .map(p => ({
+                    id: String(p.Product_ID),
+                    name: String(p.Product_Name),
+                    category: String(p.Category),
+                    price: Number(p.Price) || 0,
+                    image: String(p.Image_URL || ""),
+                    description: String(p.Description || ""),
+                    brand: String(p.Brand || ""),
+                    stock: p.Stock,
+                    warranty: p.Warranty
+                }));
 
-    const sheetProducts = response.data.Products || [];
+            products.splice(0, products.length, ...updatedProducts);
 
-    const updatedProducts = sheetProducts
-    .filter(p => String(p.Status).toLowerCase() === "active")
-    .map(p => ({
-        id: p.Product_ID,
-        name: p.Product_Name,
-        category: p.Category,
-        brand: p.Brand,
-        price: Number(p.Price) || 0,
-        oldPrice: Number(p.Old_Price) || 0,
-        image: p.Image_URL,
-        description: p.Description,
-        stock: p.Stock,
-        warranty: p.Warranty
-    }));
+            displayProducts(products);
 
-    products.splice(0, products.length, ...updatedProducts);
-
-    displayProducts(products);
-
-    console.log("VOLTERA PRODUCTS UPDATED:", products);
+            console.log("VOLTERA PRODUCTS SUCCESS:", products);
 
         } else {
 
-            console.error("Google Sheet Error:", response.message);
+            console.error("Product API Error:", response);
 
         }
 
         delete window[callbackName];
-
         script.remove();
-
     };
-
-    script.src = API_URL +
-        "?action=all&callback=" + callbackName;
 
     script.onerror = function() {
-
-        console.error("Google Sheet Connection Failed");
-
+        console.error("VOLTERA API CONNECTION FAILED");
+        delete window[callbackName];
         script.remove();
-
     };
 
+    script.src = API_URL + "?action=Products&callback=" + callbackName + "&t=" + Date.now();
+
     document.body.appendChild(script);
-
 }
-
-/* LOAD DATA */
 
 loadProducts();
 
