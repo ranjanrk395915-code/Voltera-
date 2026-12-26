@@ -1426,27 +1426,30 @@ function loadProducts() {
 
     window[callbackName] = function(response) {
 
-        if (response && response.success &&const rows = Array.isArray(response.data)
-    ? response.data
-    : (response.data.Products || []);
+        if (response && response.success) {
 
-const updatedProducts = rows
-    .filter(p => String(p.Status).trim().toLowerCase() === "active")
-    .map(p => ({
-        id: String(p.Product_ID),
-        name: String(p.Product_Name),
-        category: String(p.Category),
-        brand: String(p.Brand || ""),
-        price: Number(p.Price) || 0,
-        oldPrice: Number(p.Old_Price) || 0,
-        image: String(p.Image_URL || ""),
-        description: String(p.Description || ""),
-        stock: p.Stock,
-        warranty: p.Warranty
-    }));
+            const rows = Array.isArray(response.data)
+                ? response.data
+                : (response.data.Products || []);
 
-products.splice(0, products.length, ...updatedProducts);
-displayProducts(products);
+            const updatedProducts = rows
+                .filter(p => String(p.Status).trim().toLowerCase() === "active")
+                .map(p => ({
+                    id: String(p.Product_ID),
+                    name: String(p.Product_Name),
+                    category: String(p.Category),
+                    brand: String(p.Brand || ""),
+                    price: Number(p.Price) || 0,
+                    oldPrice: Number(p.Old_Price) || 0,
+                    image: String(p.Image_URL || ""),
+                    description: String(p.Description || ""),
+                    stock: p.Stock,
+                    warranty: p.Warranty
+                }));
+
+            products.splice(0, products.length, ...updatedProducts);
+
+            displayProducts(products);
 
             console.log("VOLTERA PRODUCTS SUCCESS:", products);
 
@@ -1461,9 +1464,12 @@ displayProducts(products);
     };
 
     script.onerror = function() {
+
         console.error("VOLTERA API CONNECTION FAILED");
+
         delete window[callbackName];
         script.remove();
+
     };
 
     script.src = API_URL + "?action=Products&callback=" + callbackName + "&t=" + Date.now();
