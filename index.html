@@ -1426,25 +1426,43 @@ function loadProducts() {
 
     window[callbackName] = function(response) {
 
-        if (response && response.success) {
+        if (response && response.success && Array.isArray(response.data)) {
 
-            const rows = Array.isArray(response.data)
-                ? response.data
-                : (response.data.Products || []);
+            // Sheet ke column names se extra spaces hatana
+            function getValue(row, key) {
 
-            const updatedProducts = rows
-                .filter(p => String(p.Status).trim().toLowerCase() === "active")
+                const actualKey = Object.keys(row).find(
+                    k => k.trim().toLowerCase() === key.toLowerCase()
+                );
+
+                return actualKey ? row[actualKey] : "";
+            }
+
+            const updatedProducts = response.data
+
+                .filter(p =>
+                    String(getValue(p, "Status"))
+                    .trim()
+                    .toLowerCase() === "active"
+                )
+
                 .map(p => ({
-                    id: String(p.Product_ID),
-                    name: String(p.Product_Name),
-                    category: String(p.Category),
-                    brand: String(p.Brand || ""),
-                    price: Number(p.Price) || 0,
-                    oldPrice: Number(p.Old_Price) || 0,
-                    image: String(p.Image_URL || ""),
-                    description: String(p.Description || ""),
-                    stock: p.Stock,
-                    warranty: p.Warranty
+
+                    id: String(getValue(p, "Product_ID")),
+                    name: String(getValue(p, "Product_Name")).trim(),
+                    category: String(getValue(p, "Category")).trim(),
+                    brand: String(getValue(p, "Brand")).trim(),
+
+                    price: Number(getValue(p, "Price")) || 0,
+                    oldPrice: Number(getValue(p, "Old_Price")) || 0,
+
+                    image: String(getValue(p, "Image_URL")).trim()
+                        || "https://placehold.co/300x200?text=VOLTERA",
+
+                    description: String(getValue(p, "Description")).trim(),
+                    stock: getValue(p, "Stock"),
+                    warranty: String(getValue(p, "Warranty")).trim()
+
                 }));
 
             products.splice(0, products.length, ...updatedProducts);
@@ -1469,10 +1487,13 @@ function loadProducts() {
 
         delete window[callbackName];
         script.remove();
-
     };
 
-    script.src = API_URL + "?action=Products&callback=" + callbackName + "&t=" + Date.now();
+    script.src = API_URL
+        + "?action=Products&callback="
+        + callbackName
+        + "&t="
+        + Date.now();
 
     document.body.appendChild(script);
 }
